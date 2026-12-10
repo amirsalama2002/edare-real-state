@@ -74,7 +74,7 @@ const AboutMain = () => {
           >
             <div className="aspect-[4/5] bg-neutral-900 rounded-sm overflow-hidden">
               <img 
-                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1000" 
+                src="/imgse/edara9.jpg" 
                 alt="Luxury Real Estate" 
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
               />

@@ -1,161 +1,165 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
-import RegisterModal from '../components/RegisterModal'; 
+import RegisterModal from '../components/RegisterModal';
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 const LuxuryHero = () => {
-  const [lang, setLang] = useState(localStorage.getItem('appLang') || 'en');
+  const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
+    window.addEventListener('storage', handleStorageChange);
     const interval = setInterval(handleStorageChange, 500);
-    return () => clearInterval(interval);
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      clearInterval(interval);
+    };
   }, []);
 
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
-  return (
-    <section className="relative h-screen w-full bg-[#050505] overflow-hidden" dir={isRtl ? 'rtl' : 'ltr'}>
-      
-      {/* 1. Split Background - الجزء المتحرك من الخلفية */}
-      <div className="absolute inset-0 flex flex-col md:flex-row">
-        <motion.div 
-          initial={{ x: isRtl ? '100%' : '-100%' }}
-          animate={{ x: 0 }}
-          transition={{ duration: 1.5, ease: [0.19, 1, 0.22, 1] }}
-          className="relative w-full md:w-1/2 h-full overflow-hidden"
-        >
-          <img 
-            src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2000" 
-            className="absolute inset-0 h-full w-full object-cover scale-110 grayscale-[30%]"
-            alt="Luxury"
-          />
-          <div className="absolute inset-0 bg-black/40"></div>
-        </motion.div>
-        <div className="hidden md:block w-1/2 h-full bg-[#050505]"></div>
-      </div>
+  const highlights = [
+    { num: '01', label: isRtl ? 'موقع استراتيجي' : 'Prime Location' },
+    { num: '02', label: isRtl ? 'تصميم عصري' : 'Modern Design' },
+    { num: '03', label: isRtl ? 'عائد مرتفع' : 'High ROI' },
+  ];
 
-      {/* 2. Floating Elements - عناصر ديكورية لجذب العين */}
-      <motion.div 
-        animate={{ y: [0, -20, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className={`absolute top-20 ${isRtl ? 'left-20' : 'right-20'} w-64 h-64 border border-white/5 rounded-full blur-3xl bg-yellow-600/10 pointer-events-none`}
+  return (
+    <section
+      className="relative min-h-screen w-full bg-[#070707] text-white overflow-hidden flex items-center pt-24 pb-16 border-b border-white/10"
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
+      {/* Subtle Ambient Gold Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full blur-[160px] bg-amber-500/10 pointer-events-none"
       />
 
-      {/* 3. Main Content Content Content */}
-      <div className="relative z-10 container mx-auto h-full flex items-center px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 w-full items-center gap-12">
-          
-          <div className="lg:col-span-8">
-            {/* التاج الصغير مع حركة Slide-In */}
-            <div className="overflow-hidden mb-4">
-              <motion.p 
-                initial={{ y: 50 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5 }}
-                className="text-yellow-500 font-black text-[10px] tracking-[0.6em] uppercase flex items-center gap-4"
-              >
-                <span className="w-10 h-[1px] bg-yellow-500"></span>
-                {t.heroTag}
-              </motion.p>
-            </div>
+      {/* Subtle Architectural Grid Pattern */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.04] pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.25) 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+        }}
+      />
 
-            {/* العنوان بأسلوب الطبقات المتداخلة */}
-            <h1 className="relative text-white font-black leading-[0.9] text-5xl md:text-[8vw] uppercase">
-              <motion.span 
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1, delay: 0.8 }}
-                className="block"
-              >
-                {t.heroTitleLine1}
-              </motion.span>
-              <motion.span 
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1, delay: 1 }}
-                className="block text-transparent stroke-text-gold italic font-serif py-2"
-              >
-                {t.heroTitleLine2}
-              </motion.span>
-            </h1>
-
-            {/* الوصف القصير والأزرار */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+      {/* Main Content */}
+      <div className="relative z-10 max-w-[1600px] mx-auto w-full px-6 md:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
+          {/* Primary Hero Column */}
+          <div className={`lg:col-span-8 ${isRtl ? 'text-right' : 'text-left'}`}>
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1.2 }}
-              className="mt-10 flex flex-col md:flex-row items-start md:items-center gap-10"
+              transition={{ duration: 0.65, delay: 0.1 }}
+              className="inline-flex items-center gap-3 bg-[#0d0d0d] border border-amber-500/35 px-4 py-2 rounded-sm mb-6"
             >
-              <p className="max-w-xs text-gray-400 font-light text-sm border-l border-white/20 pl-4">
-                {t.heroDesc}
-              </p>
+              <span className="w-2 h-2 rounded-full bg-amber-400" />
+              <span
+                className={`text-amber-400 font-bold text-[10px] uppercase ${
+                  isRtl ? 'tracking-[0.12em]' : 'tracking-[0.28em]'
+                }`}
+              >
+                {t.heroTag}
+              </span>
+            </motion.div>
 
-              <div className="flex gap-4">
-                <Link 
-  to="/properties/ajman" 
-  className="relative group px-8 py-4 bg-white text-black text-[10px] font-black uppercase tracking-widest overflow-hidden transition-all duration-500 inline-block text-center"
->
-  {/* النص - يتحول للأبيض عند الهوفر */}
-  <span className="relative z-10 group-hover:text-white transition-colors duration-500">
-    {t.discoverBtn}
-  </span>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.2 }}
+              className="text-white font-serif leading-[1.03] text-4xl sm:text-6xl md:text-7xl uppercase"
+            >
+              <span className="block">{t.heroTitleLine1}</span>
+              <span className="block text-amber-400 italic mt-2">
+                {t.heroTitleLine2}
+              </span>
+            </motion.h1>
 
-  {/* الخلفية الذهبية - تنزلق من اليسار (X-axis) */}
-  <div className="absolute inset-0 bg-[#a16207] -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-in-out"></div>
-  
-  {/* لمسة إضافية: خط سفلي رفيع يظهر مع الحركة */}
-  <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-white/20 group-hover:w-full transition-all duration-700 delay-100"></div>
-</Link>
-                
-                <button 
-                  onClick={() => setIsModalOpen(true)}
-                  className="px-8 py-4 border border-white/10 text-white text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-500 backdrop-blur-sm"
-                >
-                  {t.contactBtn}
-                </button>
-              </div>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="mt-7 max-w-2xl text-gray-300 font-light text-base sm:text-lg md:text-xl leading-relaxed"
+            >
+              {t.heroDesc}
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="mt-9 flex flex-wrap items-center gap-4"
+            >
+              <Link
+                to="/properties/ajman"
+                className={`group inline-flex items-center gap-2.5 px-7 py-4 bg-amber-500 text-black hover:bg-amber-400 text-[10px] font-black uppercase rounded-sm transition-all duration-300 cursor-pointer ${
+                  isRtl ? 'tracking-[0.12em]' : 'tracking-[0.28em]'
+                }`}
+              >
+                <span>{t.discoverBtn}</span>
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className={`px-7 py-4 border border-white/20 bg-[#0d0d0d] text-white hover:border-amber-400 hover:text-amber-400 text-[10px] font-bold uppercase rounded-sm transition-all duration-300 cursor-pointer ${
+                  isRtl ? 'tracking-[0.12em]' : 'tracking-[0.28em]'
+                }`}
+              >
+                {t.contactBtn}
+              </button>
             </motion.div>
           </div>
 
-          {/* الجانب الأيمن: إحصائيات بصرية (Vertical Stats) */}
-          <div className="hidden lg:col-span-4 lg:flex flex-col items-end gap-12">
-            {[
-              { num: "01", label: isRtl ? "موقع استراتيجي" : "Prime Location" },
-              { num: "02", label: isRtl ? "تصميم عصري" : "Modern Design" },
-              { num: "03", label: isRtl ? "عائد مرتفع" : "High ROI" },
-            ].map((stat, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.5 + (i * 0.2) }}
-                className="text-right group cursor-default"
+          {/* Side Pillars Column */}
+          <div className="lg:col-span-4 flex flex-col gap-5">
+            {highlights.map((item, idx) => (
+              <motion.div
+                key={item.num}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35 + idx * 0.1, duration: 0.6 }}
+                className={`bg-[#0d0d0d] border border-white/10 hover:border-amber-500/45 px-6 py-6 rounded-sm flex items-center justify-between gap-4 transition-colors duration-300 group ${
+                  isRtl ? 'text-right' : 'text-left'
+                }`}
               >
-                <p className="text-yellow-500 font-black text-2xl mb-1 group-hover:scale-110 transition-transform">{stat.num}</p>
-                <p className="text-white/40 text-[9px] font-bold uppercase tracking-widest group-hover:text-white transition-colors">{stat.label}</p>
+                <div>
+                  <span className="text-amber-400 font-serif font-bold text-2xl block mb-1">
+                    {item.num}
+                  </span>
+                  <span
+                    className={`text-gray-200 text-xs font-bold uppercase group-hover:text-white transition-colors ${
+                      isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </div>
+                <span className="w-8 h-[1.5px] bg-amber-500/50 group-hover:w-12 group-hover:bg-amber-400 transition-all duration-300 shrink-0" />
               </motion.div>
             ))}
           </div>
-
         </div>
       </div>
 
-      {/* 4. Bottom Decor - خطوط المعمارية */}
-      <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-600/50 via-transparent to-transparent"></div>
+      {/* Bottom Gold Accent */}
+      <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-amber-500/70 via-amber-500/20 to-transparent pointer-events-none" />
 
       <RegisterModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-
-      <style dangerouslySetInnerHTML={{__html: `
-        .stroke-text-gold {
-          -webkit-text-stroke: 1px rgba(234, 179, 8, 0.4);
-          color: transparent;
-        }
-      `}} />
     </section>
   );
 };

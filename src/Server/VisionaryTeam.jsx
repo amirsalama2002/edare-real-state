@@ -4,54 +4,87 @@ import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
 
 const VisionaryTeam = () => {
-  const [lang, setLang] = useState(localStorage.getItem('appLang') || 'en');
-  
+  const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
+
   useEffect(() => {
-    const checkLang = setInterval(() => {
+    const updateLang = () => {
       const currentLang = localStorage.getItem('appLang') || 'en';
-      if (currentLang !== lang) setLang(currentLang);
-    }, 500);
-    return () => clearInterval(checkLang);
-  }, [lang]);
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
+    };
+
+    window.addEventListener('storage', updateLang);
+    const interval = setInterval(updateLang, 500);
+
+    return () => {
+      window.removeEventListener('storage', updateLang);
+      clearInterval(interval);
+    };
+  }, []);
 
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
-  return (
-    <section className="relative py-32 bg-[#050505] overflow-hidden" dir={isRtl ? 'rtl' : 'ltr'}>
-      
-      {/* عنصر ديكوري: دائرة ضوئية عملاقة في الخلفية */}
-      <div className="absolute -top-24 -left-24 w-96 h-96 bg-yellow-600/5 rounded-full blur-[150px] pointer-events-none"></div>
+  const titleWords = (t.aboutTitle || '').trim().split(/\s+/);
+  const firstPart = titleWords.slice(0, 2).join(' ');
+  const restPart = titleWords.slice(2).join(' ');
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-          
-          {/* الجانب الأول: فلسفة الشركة */}
+  const coreValues = [t.values1, t.values2, t.values3].filter(Boolean);
+
+  return (
+    <section
+      className="relative py-24 md:py-36 bg-[#070707] text-white overflow-hidden border-t border-white/10"
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
+      {/* Subtle Gold Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-24 start-0 w-96 h-96 bg-amber-500/10 rounded-full blur-[150px] pointer-events-none"
+      />
+
+      <div className="max-w-[1600px] mx-auto px-6 md:px-16 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* الجانب الأول: فلسفة الشركة والقيم */}
           <motion.div
-            initial={{ opacity: 0, x: isRtl ? 50 : -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.75 }}
+            className={`lg:col-span-6 ${isRtl ? 'text-right' : 'text-left'}`}
           >
-            <span className="text-yellow-500 font-bold text-[10px] tracking-[0.6em] uppercase block mb-6">
+            <span
+              className={`text-amber-400 font-bold text-[10px] uppercase block mb-4 ${
+                isRtl ? 'tracking-[0.14em]' : 'tracking-[0.35em]'
+              }`}
+            >
               {t.aboutTag}
             </span>
-            <h2 className="text-5xl md:text-7xl font-black text-white leading-[0.9] uppercase mb-8">
-              {t.aboutTitle.split(' ').slice(0, 2).join(' ')} <br />
-              <span className="text-transparent stroke-text-gold italic font-serif">
-                {t.aboutTitle.split(' ').slice(2).join(' ')}
-              </span>
+
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white leading-tight uppercase mb-6">
+              <span className="block">{firstPart}</span>
+              {restPart && (
+                <span className="block text-amber-400 italic mt-1">
+                  {restPart}
+                </span>
+              )}
             </h2>
-            <p className="text-gray-400 text-lg font-light leading-relaxed max-w-xl mb-10 border-l-2 border-yellow-600/20 pl-6">
+
+            <p className="text-gray-300 text-base md:text-lg font-light leading-relaxed max-w-xl mb-10 border-s-2 border-amber-500/50 ps-5">
               {t.aboutDesc}
             </p>
 
-            {/* القيم الجوهرية (Mini Cards) */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[t.values1, t.values2, t.values3].map((val, i) => (
-                <div key={i} className="group cursor-default">
-                  <div className="h-[1px] w-full bg-white/10 group-hover:bg-yellow-600 transition-colors mb-4"></div>
-                  <p className="text-[10px] text-white/40 group-hover:text-white font-bold uppercase tracking-widest transition-colors">
+            {/* القيم الجوهرية */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              {coreValues.map((val, i) => (
+                <div
+                  key={i}
+                  className="bg-[#0d0d0d] border border-white/10 hover:border-amber-500/40 p-4 rounded-sm transition-colors duration-300 group cursor-default"
+                >
+                  <div className="h-[1.5px] w-8 bg-amber-500/60 group-hover:w-14 group-hover:bg-amber-400 transition-all duration-300 mb-3" />
+                  <p
+                    className={`text-[10px] text-gray-200 group-hover:text-white font-bold uppercase transition-colors ${
+                      isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
+                    }`}
+                  >
                     {val}
                   </p>
                 </div>
@@ -59,61 +92,67 @@ const VisionaryTeam = () => {
             </div>
           </motion.div>
 
-          {/* الجانب الثاني: التيم (تصميم تجريدي فني) */}
-          <motion.div 
-            className="relative"
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
+          {/* الجانب الثاني: كارت المستشارين وفريق العمل */}
+          <motion.div
+            className="lg:col-span-6 relative"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.75, delay: 0.1 }}
           >
-            <div className="relative z-10 p-12 bg-white/5 border border-white/10 backdrop-blur-xl rounded-sm">
-              <h3 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter">
+            <div className="relative z-10 p-8 sm:p-10 md:p-12 bg-[#0d0d0d] border border-white/10 hover:border-amber-500/35 transition-colors duration-300 rounded-sm shadow-2xl">
+              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-4">
                 {t.teamTitle}
               </h3>
-              <p className="text-gray-400 font-light mb-8 italic">
-                "{t.teamDesc}"
+
+              <p className="text-gray-300 font-light text-base md:text-lg leading-relaxed mb-8 italic">
+                “{t.teamDesc}”
               </p>
-              
-              {/* تمثيل تجريدي للتيم (دوائر فنية أو صور باهتة) */}
-              <div className="flex -space-x-4 rtl:space-x-reverse">
-                {[1, 2, 3, 4].map((_, i) => (
-                  <motion.div 
-                    key={i}
-                    whileHover={{ y: -10, scale: 1.1 }}
-                    className="w-16 h-16 rounded-full border-2 border-[#050505] bg-neutral-800 overflow-hidden"
+
+              {/* صور أعضاء الفريق */}
+              <div className="flex items-center -space-x-3 rtl:space-x-reverse">
+                {[1, 2, 3, 4].map((num) => (
+                  <motion.div
+                    key={num}
+                    whileHover={{ y: -6, scale: 1.06 }}
+                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-[#0d0d0d] ring-1 ring-amber-500/30 bg-neutral-800 overflow-hidden transition-transform duration-300"
                   >
-                    <img 
-                      src={`https://i.pravatar.cc/150?u=${i + 10}`} 
-                      alt="Team Member" 
-                      className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all"
+                    <img
+                      src={`https://i.pravatar.cc/150?u=${num + 10}`}
+                      alt={isRtl ? `عضو فريق ${num}` : `Team Member ${num}`}
+                      className="w-full h-full object-cover transition-transform duration-300"
                     />
                   </motion.div>
                 ))}
-                <div className="w-16 h-16 rounded-full border-2 border-[#050505] bg-yellow-600 flex items-center justify-center text-black font-black text-xs cursor-pointer">
+
+                <div
+                  dir="ltr"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-[#0d0d0d] bg-amber-500 flex items-center justify-center text-black font-black text-xs shadow-lg"
+                >
                   +25
                 </div>
               </div>
 
               {/* اقتباس ختامي */}
-              <div className="mt-12 pt-8 border-t border-white/5 text-[10px] text-white/30 uppercase tracking-[0.3em]">
+              <div
+                className={`mt-10 pt-6 border-t border-white/10 text-[10px] text-amber-400/80 uppercase font-bold ${
+                  isRtl ? 'tracking-[0.1em]' : 'tracking-[0.25em]'
+                }`}
+              >
                 Excellence is not an act, but a habit.
               </div>
             </div>
 
-            {/* عناصر هندسية خلف الكرت */}
-            <div className="absolute -bottom-6 -right-6 w-full h-full border border-yellow-600/20 -z-10"></div>
+            {/* إطار ديكوري خلفي متناسق مع اتجاه RTL/LTR */}
+            <div
+              aria-hidden="true"
+              className={`hidden sm:block absolute -bottom-4 ${
+                isRtl ? '-left-4' : '-right-4'
+              } w-full h-full border border-amber-500/20 rounded-sm -z-0 pointer-events-none`}
+            />
           </motion.div>
-
         </div>
       </div>
-
-      <style dangerouslySetInnerHTML={{__html: `
-        .stroke-text-gold {
-          -webkit-text-stroke: 1px rgba(234, 179, 8, 0.4);
-          color: transparent;
-        }
-      `}} />
     </section>
   );
 };

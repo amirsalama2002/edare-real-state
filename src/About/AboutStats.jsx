@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 const Counter = ({ value }) => {
-  const num = parseInt(value.replace(/\D/g, ''));
+  const num = parseInt(value.replace(/\D/g, ''), 10) || 0;
   const suffix = value.replace(/[0-9]/g, '');
   const motionValue = useMotionValue(0);
   const springValue = useSpring(motionValue, { damping: 30, stiffness: 100 });
@@ -10,84 +10,117 @@ const Counter = ({ value }) => {
 
   useEffect(() => {
     motionValue.set(num);
-    return springValue.on("change", (latest) => {
+    return springValue.on('change', (latest) => {
       setDisplayValue(Math.floor(latest));
     });
   }, [num, motionValue, springValue]);
 
-  return <span>{displayValue}{suffix}</span>;
+  return (
+    <span dir="ltr" className="inline-block">
+      {displayValue}
+      {suffix}
+    </span>
+  );
 };
 
 const AboutStats = ({ t, isRtl }) => {
   const stats = [
-    { number: "25+", label: t?.statYears || "Years of Experience" },
-    { number: "150+", label: t?.statProjects || "Luxury Projects" },
-    { number: "12k+", label: t?.statFamilies || "Happy Families" },
-    { number: "08", label: t?.statCities || "Global Cities" }
+    { number: '5+', label: t?.statYears || 'Years of Experience' },
+    { number: '150+', label: t?.statProjects || 'Luxury Projects' },
+    { number: '1k+', label: t?.statFamilies || 'Happy Families' },
+    { number: '03', label: t?.statCities || 'Prime Areas' },
   ];
 
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-[#050505] relative overflow-hidden border-y border-white/[0.03]">
-      
-      {/* الخلفية: تم تصغير حجم الـ Glow في الموبايل عشان ميعملش Scroll عرضي */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none">
-         <div className="absolute top-0 left-1/4 w-48 h-48 md:w-96 md:h-96 bg-amber-500/10 blur-[80px] md:blur-[120px] rounded-full"></div>
-         <div className="absolute bottom-0 right-1/4 w-48 h-48 md:w-96 md:h-96 bg-blue-500/5 blur-[80px] md:blur-[120px] rounded-full"></div>
+    <section
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="py-20 md:py-28 lg:py-32 bg-[#070707] text-white relative overflow-hidden border-y border-white/10"
+    >
+      {/* Subtle Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-25 pointer-events-none"
+      >
+        <div className="absolute top-0 start-1/4 w-56 h-56 md:w-96 md:h-96 bg-amber-500/10 blur-[100px] md:blur-[130px] rounded-full" />
+        <div className="absolute bottom-0 end-1/4 w-56 h-56 md:w-96 md:h-96 bg-amber-600/5 blur-[100px] md:blur-[130px] rounded-full" />
       </div>
 
-      {/* النص الخلفي: مخفي في الشاشات الصغيرة جداً لضمان نظافة التصميم */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <h2 className="text-[30vw] md:text-[25vw] font-black uppercase tracking-tighter text-transparent stroke-text opacity-[0.02] md:opacity-[0.03] select-none leading-none">
-          {t?.excellence || "EXCELLENCE"}
-        </h2>
+      {/* Subtle Watermark Background */}
+      <div
+        aria-hidden="true"
+        className="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none overflow-hidden select-none"
+      >
+        <span className="text-[14vw] lg:text-[11vw] font-serif uppercase text-transparent about-stroke-text opacity-[0.03] whitespace-nowrap">
+          {t?.excellence || 'EXCELLENCE'}
+        </span>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 relative z-10">
+      <div className="max-w-[1600px] mx-auto px-6 md:px-16 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16 items-center lg:items-start">
-          
-          {/* الجانب الأيسر: الهوية - Text align center on mobile */}
-          <motion.div 
+          {/* الجانب النصي: الهوية والإرث */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="lg:col-span-5 space-y-6 md:space-y-8 text-center lg:text-start"
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.7 }}
+            className={`lg:col-span-5 space-y-6 ${
+              isRtl ? 'text-center lg:text-right' : 'text-center lg:text-left'
+            }`}
           >
-            <div className="flex items-center justify-center lg:justify-start gap-4">
-              <div className="h-[1px] w-8 md:w-12 bg-amber-500/50"></div>
-              <span className="text-amber-500 text-[10px] md:text-[11px] tracking-[0.4em] md:tracking-[0.6em] font-black uppercase">
-                {t?.excellence || "EXCELLENCE"}
+            <div className="flex items-center justify-center lg:justify-start gap-3.5">
+              <span className="h-[1.5px] w-10 bg-amber-500/60" />
+              <span
+                className={`text-amber-400 text-[10px] font-bold uppercase ${
+                  isRtl ? 'tracking-[0.14em]' : 'tracking-[0.35em]'
+                }`}
+              >
+                {t?.excellence || 'EXCELLENCE'}
               </span>
             </div>
-            
-            <h3 className={`text-white text-3xl md:text-5xl lg:text-6xl font-serif leading-[1.2] font-light ${isRtl ? 'md:leading-[1.4]' : ''}`}>
-              <span className="text-white/40 italic block mb-2 text-xl md:text-2xl">{t?.statsLegacyTitle || "Our Legacy,"}</span>
-              {t?.statsLegacyNote || "Building a legacy for generations."}
-            </h3>
+
+            <h2
+              className={`text-white text-3xl sm:text-4xl md:text-5xl font-serif leading-tight font-light ${
+                isRtl ? 'leading-[1.35]' : ''
+              }`}
+            >
+              <span className="text-amber-400/90 italic block mb-2 text-lg md:text-2xl">
+                {t?.statsLegacyTitle || 'Our Legacy,'}
+              </span>
+              {t?.statsLegacyNote || 'Building a legacy for generations.'}
+            </h2>
           </motion.div>
 
-          {/* الجانب الأيمن: الأرقام - 1 column on mobile, 2 on tablet+ */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-y-12 gap-x-8 md:gap-x-12">
+          {/* الجانب العدّاد: الأرقام */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-y-10 gap-x-8 md:gap-x-12">
             {stats.map((stat, index) => (
-              <motion.div 
+              <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`${isRtl ? 'text-center sm:text-right' : 'text-center sm:text-left'} group cursor-default`}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.55, delay: index * 0.08 }}
+                className={`${
+                  isRtl ? 'text-center sm:text-right' : 'text-center sm:text-left'
+                } group cursor-default bg-[#0d0d0d]/70 border border-white/10 hover:border-amber-500/40 p-7 rounded-sm transition-colors duration-300`}
               >
-                <div className="relative inline-block">
-                  <h4 className="text-white text-5xl md:text-6xl lg:text-7xl font-serif mb-2 md:mb-4 flex items-center justify-center sm:justify-start gap-1 group-hover:text-amber-500 transition-colors duration-500">
-                    <Counter value={stat.number} />
-                  </h4>
+                <div className="text-white text-4xl sm:text-5xl md:text-6xl font-serif mb-3 group-hover:text-amber-400 transition-colors duration-300">
+                  <Counter value={stat.number} />
                 </div>
-                
-                <p className="text-white/40 text-[10px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.4em] font-bold group-hover:text-white/80 transition-colors duration-500">
+
+                <p
+                  className={`text-gray-300 text-[10px] md:text-xs uppercase font-bold group-hover:text-white transition-colors duration-300 ${
+                    isRtl ? 'tracking-[0.1em]' : 'tracking-[0.25em]'
+                  }`}
+                >
                   {stat.label}
                 </p>
-                
-                {/* الخط التفاعلي: Center on mobile, Side on desktop */}
-                <div className="relative mt-4 md:mt-6 h-[1px] w-12 bg-white/10 overflow-hidden mx-auto sm:mx-0 group-hover:w-full transition-all duration-700 ease-in-out">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-500 to-transparent group-hover:animate-shimmer"></div>
+
+                <div
+                  className={`relative mt-5 h-[1.5px] w-10 bg-amber-500/50 overflow-hidden ${
+                    isRtl ? 'mx-auto sm:mx-0' : 'mx-auto sm:mx-0'
+                  } group-hover:w-20 transition-all duration-300`}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-400 to-transparent about-shimmer" />
                 </div>
               </motion.div>
             ))}
@@ -95,13 +128,16 @@ const AboutStats = ({ t, isRtl }) => {
         </div>
       </div>
 
-      <style jsx>{`
-        .stroke-text {
-          -webkit-text-stroke: 1px rgba(255,255,255,1);
+      <style>{`
+        .about-stroke-text {
+          -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
         }
-        @keyframes shimmer {
+        @keyframes aboutShimmer {
           0% { transform: translateX(-100%); }
           100% { transform: translateX(100%); }
+        }
+        .about-shimmer {
+          animation: aboutShimmer 3s infinite;
         }
       `}</style>
     </section>

@@ -54,11 +54,19 @@ const Navbar = () => {
           
           {/* --- اللوجو --- */}
           <Link to="/" className="flex items-center gap-16">
-            <div className="text-white cursor-pointer group text-center">
-              <h1 className="text-2xl font-black tracking-[-0.05em] leading-none mb-0.5 uppercase">{t.company}</h1>
-              <p className="text-[7px] tracking-[0.45em] font-light opacity-70 uppercase">{t.cuntrue}</p>
-            </div>
-          </Link>
+  <div className="text-white cursor-pointer group text-center">
+    <h1 className="text-2xl font-black tracking-[-0.05em] leading-none mb-0.5 uppercase">
+      {t.company}
+    </h1>
+    <p
+      className={`text-[8px] font-light opacity-80 uppercase ${
+        isRtl ? 'tracking-[0.15em]' : 'tracking-[0.45em]'
+      }`}
+    >
+      {t.cuntrue}
+    </p>
+  </div>
+</Link>
 
           {/* --- روابط الديسكتوب --- */}
           <div className="hidden lg:flex items-center gap-10 text-[11px] font-bold uppercase tracking-[0.25em] text-white/80">
@@ -79,12 +87,12 @@ const Navbar = () => {
           {/* --- الأدوات والزر --- */}
           <div className="flex items-center gap-4 md:gap-8">
             <div className="hidden xl:flex items-center gap-8 text-white uppercase font-bold tracking-[0.15em] text-[10px]">
-              <button 
-                onClick={toggleLanguage}
-                className="cursor-pointer hover:bg-white hover:text-black transition-all duration-300 text-[11px] w-10 h-10 flex items-center justify-center border border-white/20 rounded-full"
-              >
-                {t.langName}
-              </button>
+              <button
+  onClick={toggleLanguage}
+  className="text-[10px] font-bold border border-yellow-600/40 text-yellow-600 px-3.5 py-2 rounded-full uppercase tracking-widest bg-yellow-600/5 hover:bg-yellow-600/15 transition-colors cursor-pointer"
+>
+  {t.langName}
+</button>
 
               <div className={`flex items-center gap-8 border-white/20 ${isRtl ? 'border-r pr-8' : 'border-l pl-8'}`}>
                 {/* رابط الاتصال ديسكتوب */}

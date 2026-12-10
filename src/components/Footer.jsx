@@ -1,187 +1,292 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom'; // استيراد Link من react-router-dom
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Facebook, Instagram, Twitter, Linkedin, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import {
+  Facebook,
+  Instagram,
+  Twitter,
+  Linkedin,
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  Phone,
+} from 'lucide-react';
 import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
-import RegisterModal from './RegisterModal'; 
+import RegisterModal from './RegisterModal';
 
 const Footer = () => {
-  const [lang, setLang] = useState(localStorage.getItem('appLang') || 'en');
+  const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
   useEffect(() => {
-    const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
-    const interval = setInterval(handleStorageChange, 500);
-    return () => clearInterval(interval);
+    const updateLang = () => {
+      const currentLang = localStorage.getItem('appLang') || 'en';
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
+    };
+
+    window.addEventListener('storage', updateLang);
+    const interval = setInterval(updateLang, 500);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('storage', updateLang);
+    };
   }, []);
 
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
+  const socialLinks = [
+    {
+      name: 'Facebook',
+      href: 'https://www.facebook.com/profile.php?id=100048830977348',
+      icon: <Facebook size={17} />,
+    },
+    {
+      name: 'Instagram',
+      href: 'https://www.instagram.com/amir_salama_hassan?igsh=enNyNGR5a3llenU1',
+      icon: <Instagram size={17} />,
+    },
+    {
+      name: 'Twitter',
+      href: 'https://x.com/amirsalama85567?s=11',
+      icon: <Twitter size={17} />,
+    },
+    {
+      name: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/amir-hassan-2b5084324/',
+      icon: <Linkedin size={17} />,
+    },
+  ];
+
+  const discoverLinks = [
+    { name: t.home, path: '/' },
+    { name: isRtl ? 'من نحن' : 'About Us', path: '/about-edara' },
+    { name: isRtl ? 'خدماتنا' : 'Services', path: '/services-edara' },
+  ];
+
   return (
-    <footer className="bg-black text-white pt-24 pb-12 border-t border-white/5" dir={isRtl ? 'rtl' : 'ltr'}>
-      <div className="container mx-auto px-6">
-        
+    <footer
+      className="bg-[#070707] text-white pt-20 pb-12 border-t border-white/10"
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
+      <div className="max-w-[1600px] mx-auto px-6 md:px-16">
         {/* الجزء العلوي: دعوة للعمل (CTA) */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-24 gap-8">
-          <motion.h2 
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center pb-16 mb-16 border-b border-white/10 gap-8">
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-8xl font-serif leading-none tracking-tighter"
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.7 }}
+            className="text-4xl sm:text-6xl md:text-7xl font-serif leading-tight"
           >
-            {isRtl ? "لنصنع مستقبلك" : "Let’s Build"} <br />
-            <span className="text-gray-500 italic">{isRtl ? "معاً" : "Your Legacy"}</span>
+            {isRtl ? 'لنصنع مستقبلك' : 'Let’s Build'} <br />
+            <span className="text-amber-400 italic">
+              {isRtl ? 'معاً' : 'Your Legacy'}
+            </span>
           </motion.h2>
-          
-          <motion.button 
+
+          <motion.button
+            type="button"
             onClick={() => setIsModalOpen(true)}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.6 }}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="group relative overflow-hidden bg-white px-10 py-4 border border-white/10 transition-all duration-500"
+            className={`group relative overflow-hidden bg-amber-500 text-black hover:bg-amber-400 px-8 py-4 rounded-sm transition-all duration-300 cursor-pointer shrink-0 ${
+              isRtl ? 'tracking-[0.12em]' : 'tracking-[0.28em]'
+            }`}
           >
-            <div className="absolute inset-0 bg-black translate-y-[101%] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]" />
-            <div className="relative z-10 flex items-center justify-center gap-3">
-              <span className="text-black group-hover:text-white text-[11px] font-black uppercase tracking-[0.3em] transition-colors duration-500">
+            <div className="relative z-10 flex items-center justify-center gap-2.5">
+              <span className="text-[10px] font-black uppercase">
                 {t.register}
               </span>
-              <ArrowUpRight size={16} className="text-black group-hover:text-white group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-500" />
+              <ArrowUpRight
+                size={15}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </div>
           </motion.button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
-          <div className="md:col-span-1">
-            <h3 className="text-2xl font-serif mb-6">{t.company}</h3>
-            <p className="text-gray-500 text-sm leading-relaxed font-light">
-              {isRtl 
-                ? "الريادة في خلق مجتمعات سكنية تتجاوز التوقعات، حيث تجتمع الفخامة بالتصميم العصري." 
-                : "Leaders in creating residential communities that exceed expectations, where luxury meets modern design."}
+        {/* الأعمدة الأربعة */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-14 mb-16">
+          {/* نبذة وسوشيال ميديا */}
+          <div className={isRtl ? 'text-right' : 'text-left'}>
+            <h3 className="text-2xl font-serif text-white mb-4">{t.company}</h3>
+            <p className="text-gray-300 text-sm leading-relaxed font-light">
+              {isRtl
+                ? 'الريادة في خلق مجتمعات سكنية وتجارية تتجاوز التوقعات في عجمان، حيث تجتمع الفخامة بالاستثمار المدروس.'
+                : 'Leaders in creating residential and commercial communities in Ajman that exceed expectations, where luxury meets smart investment.'}
             </p>
-            <div className="flex gap-4 mt-8">
-  <a href="https://www.facebook.com/profile.php?id=100048830977348" target="_blank" rel="noopener noreferrer">
-    <Facebook size={18} className="text-gray-500 hover:text-white transition-colors" />
-  </a>
 
-  <a href="https://www.instagram.com/amir_salama_hassan?igsh=enNyNGR5a3llenU1" target="_blank" rel="noopener noreferrer">
-    <Instagram size={18} className="text-gray-500 hover:text-white transition-colors" />
-  </a>
-
-  <a href="https://x.com/amirsalama85567?s=11" target="_blank" rel="noopener noreferrer">
-    <Twitter size={18} className="text-gray-500 hover:text-white transition-colors" />
-  </a>
-
-  <a
-    href="linkedin.com/in/amir-hassan-2b5084324/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <Linkedin size={18} className="text-gray-500 hover:text-white transition-colors" />
-  </a>
-</div>
+            <div className="flex items-center gap-3 mt-7">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  className="w-9 h-9 rounded-sm border border-white/10 bg-[#0d0d0d] hover:border-amber-500/45 hover:text-amber-400 text-gray-300 flex items-center justify-center transition-colors duration-300"
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* سكشن الروابط المحدث بـ React Router */}
-          <div>
-            <h4 className="text-[10px] tracking-[0.4em] uppercase text-gray-400 mb-8 font-black">
-              {isRtl ? "اكتشف" : "Discover"}
+          {/* روابط التنقل */}
+          <div className={isRtl ? 'text-right' : 'text-left'}>
+            <h4
+              className={`text-[10px] uppercase text-amber-400 mb-6 font-bold ${
+                isRtl ? 'tracking-[0.14em]' : 'tracking-[0.32em]'
+              }`}
+            >
+              {isRtl ? 'اكتشف' : 'Discover'}
             </h4>
-            <ul className="space-y-4">
-              {[
-                { name: t.home, path: '/' },
-                { name: isRtl ? "من نحن" : "About Us", path: '/about-edara' },
-                { name: isRtl ? "خدماتنا" : "Services", path: '/services-edara' },
-              ].map((item, i) => (
+            <ul className="space-y-3.5">
+              {discoverLinks.map((item, i) => (
                 <li key={i}>
-                  <Link 
-                    to={item.path} 
-                    className={`text-gray-400 hover:text-white text-sm transition-all duration-300 flex items-center gap-2 group ${
-                      isRtl ? 'hover:pr-2' : 'hover:pl-2'
+                  <Link
+                    to={item.path}
+                    className={`text-gray-300 hover:text-amber-400 text-sm transition-all duration-300 inline-flex items-center gap-2 group ${
+                      isRtl ? 'hover:translate-x-[-4px]' : 'hover:translate-x-[4px]'
                     }`}
                   >
-                    <span className="h-[1px] w-0 bg-white group-hover:w-4 transition-all duration-500 ease-out shrink-0"></span>
-                    <span className="tracking-wide uppercase text-[12px]">
-                      {item.name}
-                    </span>
+                    <span className="h-[1px] w-0 bg-amber-400 group-hover:w-4 transition-all duration-300 shrink-0" />
+                    <span className="text-sm font-light">{item.name}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
+          {/* معلومات التواصل */}
+          <div className={isRtl ? 'text-right' : 'text-left'}>
+            <h4
+              className={`text-[10px] uppercase text-amber-400 mb-6 font-bold ${
+                isRtl ? 'tracking-[0.14em]' : 'tracking-[0.32em]'
+              }`}
+            >
+              {isRtl ? 'اتصل بنا' : 'Contact'}
+            </h4>
+            <ul className="space-y-4">
+              <li className="flex items-center gap-3.5 text-gray-300 text-sm">
+                <MapPin size={16} className="text-amber-400 shrink-0" />
+                <span>
+                  {isRtl
+                    ? 'عجمان، الإمارات العربية المتحدة'
+                    : 'Ajman, United Arab Emirates'}
+                </span>
+              </li>
 
-          {/* التواصل */}
-<div>
-  <h4 className="text-[10px] tracking-[0.4em] uppercase text-gray-400 mb-8 font-black">
-    {isRtl ? "اتصل بنا" : "Contact"}
-  </h4>
-  <ul className="space-y-6">
-    <li className="flex items-center gap-4 text-gray-400 text-sm italic">
-      <MapPin size={16} className="text-white shrink-0" />
-      {isRtl ? "عجمان، الإمارات العربية المتحدة" : "Ajman, United Arab Emirates"}
-    </li>
-    
-    {/* التعديل هنا: استخدام flex-row دائماً لضمان بقاء الأيقونة على اليسار والارقام بجانبها بشكل صحيح */}
-    <li className="flex items-center gap-4 text-gray-400 text-sm" style={{ flexDirection: 'row' }}>
-      <Phone size={16} className="text-white shrink-0" />
-      <a 
-        href="tel:+971503214077" 
-        dir="ltr" 
-        className="hover:text-white transition-colors tracking-widest"
-      >
-        +971 50 321 4077
-      </a>
-    </li>
+              <li
+                className="flex items-center gap-3.5 text-gray-300 text-sm"
+                style={{ flexDirection: 'row' }}
+              >
+                <Phone size={16} className="text-amber-400 shrink-0" />
+                <a
+                  href="tel:+971503214077"
+                  dir="ltr"
+                  className="hover:text-amber-400 transition-colors tracking-wider"
+                >
+                  +971 50 321 4077
+                </a>
+              </li>
 
-    <li className="flex items-center gap-4 text-gray-400 text-sm">
-      <Mail size={16} className="text-white shrink-0" />
-      <a href="mailto:amirsalama.dev@gmail.com" className="hover:text-white transition-colors">
-        info@edara.com
-      </a>
-    </li>
-  </ul>
-</div>
+              <li className="flex items-center gap-3.5 text-gray-300 text-sm">
+                <Mail size={16} className="text-amber-400 shrink-0" />
+                <a
+                  href="mailto:amirsalama.dev@gmail.com"
+                  className="hover:text-amber-400 transition-colors"
+                >
+                  info@edara.com
+                </a>
+              </li>
+            </ul>
+          </div>
 
           {/* النشرة الإخبارية */}
-          <div>
-            <h4 className="text-[10px] tracking-[0.4em] uppercase text-gray-400 mb-8 font-black">
-              {isRtl ? "النشرة الإخبارية" : "Newsletter"}
+          <div className={isRtl ? 'text-right' : 'text-left'}>
+            <h4
+              className={`text-[10px] uppercase text-amber-400 mb-6 font-bold ${
+                isRtl ? 'tracking-[0.14em]' : 'tracking-[0.32em]'
+              }`}
+            >
+              {isRtl ? 'النشرة الإخبارية' : 'Newsletter'}
             </h4>
-            <div className="relative border-b border-white/20 pb-2">
-              <input 
-                type="email" 
-                placeholder={isRtl ? "البريد الإلكتروني" : "Your Email"} 
-                className="bg-transparent w-full text-sm focus:outline-none text-white placeholder:text-gray-700"
+
+            <form onSubmit={handleSubscribe} className="relative border-b border-white/20 focus-within:border-amber-400 pb-2.5 transition-colors">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={isRtl ? 'البريد الإلكتروني' : 'Your Email'}
+                className="bg-transparent w-full text-sm focus:outline-none text-white placeholder:text-gray-400 pe-8"
               />
-              <button className={`absolute ${isRtl ? 'left-0' : 'right-0'} top-0 text-white`}>
+              <button
+                type="submit"
+                aria-label={isRtl ? 'اشتراك في النشرة الإخبارية' : 'Subscribe to newsletter'}
+                className={`absolute ${
+                  isRtl ? 'left-0' : 'right-0'
+                } top-0 text-amber-400 hover:text-white transition-colors cursor-pointer`}
+              >
                 <ArrowUpRight size={18} />
               </button>
-            </div>
+            </form>
+
+            {subscribed && (
+              <p className="text-amber-400 text-xs mt-3">
+                {isRtl
+                  ? 'تم تسجيل بريدك الإلكتروني بنجاح.'
+                  : 'Thank you for subscribing.'}
+              </p>
+            )}
           </div>
         </div>
 
-        {/* الحقوق */}
-        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-[10px] text-gray-600 tracking-[0.2em] uppercase">
-            © 2026 {t.company}. All Rights Reserved.
+        {/* الحقوق والروابط القانونية */}
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-gray-400">
+            © 2026 {t.company}.{' '}
+            {isRtl ? 'جميع الحقوق محفوظة.' : 'All Rights Reserved.'}
           </p>
-          <div className="flex gap-8">
-            <Link to="/privacy-policy" className="text-[10px] text-gray-600 hover:text-white tracking-[0.2em] uppercase transition-colors">
-              {isRtl ? "سياسة الخصوصية" : "Privacy Policy"}
+
+          <div className="flex items-center gap-6">
+            <Link
+              to="/privacy-policy"
+              className="text-xs text-gray-300 hover:text-amber-400 transition-colors"
+            >
+              {isRtl ? 'سياسة الخصوصية' : 'Privacy Policy'}
             </Link>
-            <Link to="/terms" className="text-[10px] text-gray-600 hover:text-white tracking-[0.2em] uppercase transition-colors">
-              {isRtl ? "الشروط والأحكام" : "Terms & Conditions"}
+            <Link
+              to="/terms"
+              className="text-xs text-gray-300 hover:text-amber-400 transition-colors"
+            >
+              {isRtl ? 'الشروط والأحكام' : 'Terms & Conditions'}
             </Link>
           </div>
         </div>
 
-        <div className="mt-20 overflow-hidden pointer-events-none">
-          <h1 className="text-[15vw] font-serif leading-none text-white/[0.03] text-center whitespace-nowrap uppercase">
-            {isRtl ? t.company : "EDARA PROPERTIES"}
-          </h1>
+        {/* العلامة الخلفية */}
+        <div className="mt-14 overflow-hidden pointer-events-none select-none">
+          <span className="block text-[12vw] lg:text-[10vw] font-serif leading-none text-white/[0.03] text-center whitespace-nowrap uppercase">
+            {isRtl ? t.company : 'EDARA PROPERTIES'}
+          </span>
         </div>
       </div>
 

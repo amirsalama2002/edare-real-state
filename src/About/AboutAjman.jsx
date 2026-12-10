@@ -2,111 +2,144 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const AboutAjman = ({ t, isRtl }) => {
+  const points = [
+    { title: t?.ajmanPoint1, desc: t?.ajmanPoint1Desc },
+    { title: t?.ajmanPoint2, desc: t?.ajmanPoint2Desc },
+  ];
+
   return (
-    <section className="py-32 bg-[#030303] overflow-hidden relative border-t border-white/5">
-      {/* عنصر ديكوري خلفي (نص عملاق باهت) */}
-      <div className="absolute top-10 left-0 w-full overflow-hidden pointer-events-none opacity-[0.02] select-none">
-        <h2 className="text-[15vw] font-black uppercase leading-none tracking-tighter">
+    <section
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="py-24 md:py-32 bg-[#070707] text-white overflow-hidden relative border-t border-white/10"
+    >
+      {/* Subtle Background Watermark */}
+      <div
+        aria-hidden="true"
+        className="hidden md:block absolute top-10 inset-x-0 overflow-hidden pointer-events-none opacity-[0.025] select-none text-center"
+      >
+        <span className="text-[11vw] lg:text-[9vw] font-serif uppercase leading-none tracking-wider whitespace-nowrap">
           Heritage & Future
-        </h2>
+        </span>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
-          
-          {/* الجانب البصري - التصميم المتداخل المطور */}
-          <div className="lg:w-1/2 relative h-[550px] w-full group">
-            {/* الصورة الكبيرة - تمثل أفق عجمان الحديث */}
-            <motion.div 
-              initial={{ opacity: 0, scale: 1.1 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.8, ease: "easeOut" }}
-              className="absolute inset-0 rounded-lg overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 z-10"></div>
-              <img 
-                src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2000" // أفق الإمارات الفخم
-                alt="Ajman Modern Horizon"
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105"
-              />
-            </motion.div>
-            
-            {/* الصورة الصغيرة الأمامية - تمثل تفاصيل المعمار والرفاهية */}
-            <motion.div 
-              initial={{ opacity: 0, y: 60, x: isRtl ? 40 : -40 }}
-              whileInView={{ opacity: 1, y: 0, x: 0 }}
-              transition={{ delay: 0.6, duration: 1.2 }}
-              className={`absolute -bottom-8 ${isRtl ? '-left-6 md:-left-12' : '-right-6 md:-right-12'} w-3/5 h-3/5 border-[1px] border-white/20 shadow-[0_50px_100px_-20px_rgba(0,0,0,1)] overflow-hidden z-20 rounded-md`}
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200" // فيلا فاخرة بتفاصيل حديثة
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
-                alt="Luxury Detail"
-              />
-            </motion.div>
+      <div className="max-w-[1600px] mx-auto px-6 md:px-16 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* الجانب البصري */}
+          <div className="lg:col-span-6 relative">
+            <div className="relative h-[440px] sm:h-[520px] md:h-[560px] w-full group">
+              {/* الصورة الرئيسية */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full h-full rounded-sm overflow-hidden border border-white/10 bg-neutral-950 shadow-2xl"
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25 z-10 pointer-events-none" />
+                <img
+                  src="/imgse/edara11.jpg"
+                  alt={isRtl ? 'أفق عجمان الحديث' : 'Ajman Modern Horizon'}
+                  className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                />
+              </motion.div>
 
-            {/* شارة تأسيس (لمسة عالمية) */}
-            <div className={`absolute top-10 ${isRtl ? 'right-10' : 'left-10'} z-30 border border-amber-500/50 bg-black/40 backdrop-blur-md p-4`}>
-                <p className="text-amber-500 font-mono text-xs tracking-tighter uppercase leading-none">Established in</p>
-                <p className="text-white font-serif text-2xl">AJMAN</p>
+              {/* الصورة الصغيرة الأمامية */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ delay: 0.15, duration: 0.75 }}
+                className={`hidden sm:block absolute -bottom-6 ${
+                  isRtl ? '-left-6' : '-right-6'
+                } w-48 md:w-56 h-56 md:h-64 border-4 border-[#070707] ring-1 ring-amber-500/35 shadow-2xl overflow-hidden z-20 rounded-sm bg-neutral-900`}
+              >
+                <img
+                  src="/imgse/edara10.jpg"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  alt={isRtl ? 'تفاصيل معمارية فاخرة' : 'Luxury Architectural Detail'}
+                />
+              </motion.div>
+
+              {/* شارة التأسيس */}
+              <div
+                className={`absolute top-5 ${
+                  isRtl ? 'right-5 text-right' : 'left-5 text-left'
+                } z-30 border border-amber-500/40 bg-black/80 backdrop-blur-md px-4 py-2.5 rounded-sm`}
+              >
+                <p
+                  className={`text-amber-400 font-mono text-[10px] uppercase leading-tight ${
+                    isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
+                  }`}
+                >
+                  {isRtl ? 'تأسست في' : 'Established in'}
+                </p>
+                <p className="text-white font-serif text-xl md:text-2xl leading-tight">
+                  {isRtl ? 'عجمان' : 'AJMAN'}
+                </p>
+              </div>
             </div>
           </div>
 
           {/* الجانب النصي */}
-          <div className="lg:w-1/2 space-y-12">
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+          <div className={`lg:col-span-6 space-y-8 ${isRtl ? 'text-right' : 'text-left'}`}>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.7 }}
             >
-              <div className="flex items-center gap-3 mb-6">
-                <span className="h-[1px] w-8 bg-amber-500"></span>
-                <span className="text-amber-500 tracking-[0.5em] text-[11px] font-black uppercase">
-                  {t.ajmanTag}
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-[1.5px] w-10 bg-amber-500/70" />
+                <span
+                  className={`text-amber-400 text-[10px] font-bold uppercase ${
+                    isRtl ? 'tracking-[0.14em]' : 'tracking-[0.35em]'
+                  }`}
+                >
+                  {t?.ajmanTag}
                 </span>
               </div>
-              
-              <h2 className="text-white text-5xl md:text-7xl font-serif leading-[1.1] mb-8">
-                {t.ajmanTitle}
+
+              <h2 className="text-white text-3xl sm:text-4xl md:text-6xl font-serif leading-tight mb-5">
+                {t?.ajmanTitle}
               </h2>
-              
-              <p className="text-gray-400 text-xl font-light leading-relaxed max-w-xl">
-                {t.ajmanDesc}
+
+              <p className="text-gray-300 text-base md:text-lg font-light leading-relaxed max-w-xl">
+                {t?.ajmanDesc}
               </p>
             </motion.div>
 
-            {/* نقاط القوة بتصميم البطاقات الزجاجية */}
-            <div className="grid sm:grid-cols-2 gap-6">
-              {[
-                {title: t.ajmanPoint1, desc: t.ajmanPoint1Desc},
-                {title: t.ajmanPoint2, desc: t.ajmanPoint2Desc}
-              ].map((item, i) => (
-                <motion.div 
+            {/* نقاط القوة */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {points.map((item, i) => (
+                <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 * i }}
-                  className="group p-8 border border-white/5 bg-gradient-to-br from-white/[0.03] to-transparent hover:border-amber-500/50 transition-all duration-500 rounded-sm"
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ delay: 0.1 * i, duration: 0.6 }}
+                  className="group p-6 md:p-7 border border-white/10 bg-[#0d0d0d] hover:border-amber-500/45 transition-all duration-300 rounded-sm"
                 >
-                  <h4 className="text-white font-bold text-lg mb-3 group-hover:text-amber-500 transition-colors">
+                  <h3 className="text-white font-bold text-base md:text-lg mb-2.5 group-hover:text-amber-400 transition-colors">
                     {item.title}
-                  </h4>
-                  <p className="text-gray-500 text-sm leading-relaxed">
+                  </h3>
+                  <p className="text-gray-300 text-sm font-light leading-relaxed">
                     {item.desc}
                   </p>
                 </motion.div>
               ))}
             </div>
+
+            {/* إحداثيات المقر في عجمان */}
+            <div className="pt-4 border-t border-white/10">
+              <p
+                dir="ltr"
+                className="text-amber-400/75 font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase"
+              >
+                25.4052° N, 55.5136° E — EDARA HEADQUARTERS AJMAN
+              </p>
+            </div>
           </div>
-
         </div>
-      </div>
-
-      {/* شريط الإحداثيات السفلي المطور */}
-      <div className="absolute bottom-0 left-0 w-full h-16 border-t border-white/5 flex items-center justify-center">
-         <p className="text-white/10 font-mono text-[10px] tracking-[1em] uppercase animate-pulse">
-           25.4052° N, 55.5136° E — EDARA HEADQUARTERS AJMAN
-         </p>
       </div>
     </section>
   );

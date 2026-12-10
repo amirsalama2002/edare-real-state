@@ -1,140 +1,160 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useSpring } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
-// import { Link } from 'react-scroll';
-import { Link } from 'react-router-dom';
-// import { motion } from 'framer-motion';
-
 
 const UltraModernSection = () => {
-  const [lang, setLang] = useState(localStorage.getItem('appLang') || 'en');
+  const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
     const handleMouseMove = (e) => {
       setMousePos({
-        x: (e.clientX / window.innerWidth - 0.5) * 20,
-        y: (e.clientY / window.innerHeight - 0.5) * 20,
+        x: (e.clientX / window.innerWidth - 0.5) * 16,
+        y: (e.clientY / window.innerHeight - 0.5) * 16,
       });
     };
+    window.addEventListener('storage', handleStorageChange);
     window.addEventListener('mousemove', handleMouseMove);
     const interval = setInterval(handleStorageChange, 500);
     return () => {
       clearInterval(interval);
+      window.removeEventListener('storage', handleStorageChange);
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
 
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
-  
-  const springX = useSpring(mousePos.x, { stiffness: 50, damping: 30 });
-  const springY = useSpring(mousePos.y, { stiffness: 50, damping: 30 });
+
+  const springX = useSpring(mousePos.x, { stiffness: 60, damping: 28 });
+  const springY = useSpring(mousePos.y, { stiffness: 60, damping: 28 });
+
+  const steps = [
+    { num: '01', label: t.ultraStep1 },
+    { num: '02', label: t.ultraStep2 },
+    { num: '03', label: t.ultraStep3 },
+  ];
 
   return (
-    <section className="relative min-h-[120vh] bg-[#050505] text-white overflow-hidden flex items-center justify-center py-20">
-      
-      {/* عنصر ديكوري: دائرة ضوئية عملاقة في الخلفية لكسر حدة السواد */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-yellow-600/5 rounded-full blur-[150px] pointer-events-none"></div>
+    <section
+      className="relative bg-[#050505] text-white py-28 md:py-36 overflow-hidden border-t border-white/10"
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
+      {/* Subtle Gold Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-amber-500/5 rounded-full blur-[150px] pointer-events-none"
+      />
 
-      {/* Watermark Logo الخلفية - تم تقليل الشفافية وتغيير اللون ليتناسب مع الخلفية السوداء */}
-      <motion.div 
+      {/* Watermark Logo Background */}
+      <motion.div
+        aria-hidden="true"
         style={{ x: springX, y: springY }}
         className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.02] select-none"
       >
-        <h1 className="text-[40vw] font-serif whitespace-nowrap uppercase text-white">
-            {t.company}
-        </h1>
+        <span className="text-[28vw] font-serif whitespace-nowrap uppercase text-white">
+          {t.company}
+        </span>
       </motion.div>
 
-      <div className="container mx-auto px-6 relative z-10 text-start">
-        <div className="flex flex-col lg:flex-row items-center gap-20">
-          
+      <div className="max-w-[1600px] mx-auto px-6 md:px-16 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center">
           {/* الجانب الأول: معرض الصور */}
-          <div className="relative w-full lg:w-1/2 h-[500px] md:h-[700px]">
-            <motion.div 
-              initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-              whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.5, ease: [0.77, 0, 0.175, 1] }}
-              className="absolute inset-0 w-full h-full z-10"
-            >
-              <img 
-                src="https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=1260" 
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 opacity-80 hover:opacity-100"
-                alt="Architecture"
-              />
-            </motion.div>
+          <div className="lg:col-span-6 relative">
+            <div className="relative h-[460px] sm:h-[540px] md:h-[620px] rounded-sm overflow-hidden border border-white/10 bg-neutral-950 shadow-2xl">
+              <motion.div
+                initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+                whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full h-full"
+              >
+                <img
+                  src="https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=1260"
+                  className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
+                  alt={isRtl ? 'فرص عقارية متميزة في عجمان' : 'Prime Real Estate Opportunities'}
+                />
+              </motion.div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15 pointer-events-none" />
+            </div>
 
-            {/* الصورة الصغيرة العائمة - تم تغيير لون البوردر ليناسب الخلفية المظلمة */}
-            <motion.div 
+            {/* الصورة الصغيرة العائمة */}
+            <motion.div
               style={{ x: springX, y: springY }}
-              className={`absolute -bottom-10 ${isRtl ? '-right-10' : '-left-10'} w-64 h-80 z-20 border-[15px] border-[#050505] shadow-[0_50px_100px_rgba(0,0,0,0.5)] hidden md:block`}
+              className={`hidden md:block absolute -bottom-8 ${
+                isRtl ? '-left-8' : '-right-8'
+              } w-56 h-72 rounded-sm overflow-hidden z-20 border-4 border-[#050505] ring-1 ring-amber-500/35 shadow-2xl bg-neutral-900`}
             >
-              <img 
-                src="https://images.pexels.com/photos/2087391/pexels-photo-2087391.jpeg?auto=compress&cs=tinysrgb&w=1260" 
-                className="w-full h-full object-cover grayscale brightness-75"
-                alt="Detail"
+              <img
+                src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1260"
+                className="w-full h-full object-cover"
+                alt={isRtl ? 'تصميم عقاري فاخر' : 'Luxury Property Detail'}
               />
             </motion.div>
           </div>
 
           {/* الجانب الثاني: المحتوى */}
-          <div className="w-full lg:w-1/2" dir={isRtl ? 'rtl' : 'ltr'}>
+          <div className={`lg:col-span-6 ${isRtl ? 'text-right' : 'text-left'}`}>
             <motion.div
-              initial={{ opacity: 0, x: isRtl ? -100 : 100 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 1 }}
+              transition={{ duration: 0.7 }}
             >
-              <h2 className="text-6xl md:text-8xl font-serif leading-none mb-12 tracking-tighter text-white">
+              <h2 className="text-4xl sm:text-5xl md:text-7xl font-serif leading-tight mb-8 tracking-tight text-white">
                 {t.ultraCrafting} <br />
-                <span className="text-yellow-600/60 italic">
-                    {t.ultraImpossible}
-                </span>
+                <span className="text-amber-400 italic">{t.ultraImpossible}</span>
               </h2>
 
-              <div className="flex gap-8 mb-12">
-                <div className="w-[1px] h-32 bg-yellow-600/30" />
-                <p className="text-xl md:text-2xl font-light text-gray-400 leading-relaxed max-w-md">
-                   {t.ultraDescription}
+              <div className="flex items-start gap-6 mb-10">
+                <div className="w-[1.5px] min-h-[72px] bg-amber-500/50 shrink-0 mt-1" />
+                <p className="text-base sm:text-lg md:text-xl font-light text-gray-300 leading-relaxed max-w-xl">
+                  {t.ultraDescription}
                 </p>
               </div>
 
-              {/* الزر - تم تغييره للنمط الذهبي/الأسود الفخم */}
-              <Link to="/discover-Luxury-edara" className="inline-block">
-  <motion.div 
-    whileHover={{ scale: 1.02 }}
-    whileTap={{ scale: 0.98 }}
-    className="group relative flex items-center justify-center px-12 py-6 bg-white text-black overflow-hidden transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.4)] border border-white/10 cursor-pointer"
-  >
-    {/* النص: تباعد حروف واسع (0.5em) ليعطي المظهر العالمي */}
-    <span className="relative z-10 text-[11px] tracking-[0.5em] uppercase font-black transition-colors duration-700 group-hover:text-white">
-        {t.ultraDiscoverBtn}
-    </span>
+              {/* الزر */}
+              <Link
+                to="/discover-Luxury-edara"
+                className="group relative inline-flex items-center justify-center px-9 py-4 bg-white text-black overflow-hidden rounded-sm transition-all duration-300 shadow-lg border border-white/15 cursor-pointer mb-12"
+              >
+                <span
+                  className={`relative z-10 text-[10px] font-black uppercase transition-colors duration-300 group-hover:text-black ${
+                    isRtl ? 'tracking-[0.14em]' : 'tracking-[0.32em]'
+                  }`}
+                >
+                  {t.ultraDiscoverBtn}
+                </span>
 
-    {/* الخلفية الذهبية التي تصعد بنعومة (Ease-out) */}
-    <motion.div 
-      className="absolute inset-0 bg-[#A88948] translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[0.19, 1, 0.22, 1]"
-    />
+                <span className="absolute inset-0 bg-amber-400 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+              </Link>
 
-    {/* تأثير اللمعان (Shine Effect) عند مرور الماوس */}
-    <div className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity duration-700 bg-gradient-to-r from-transparent via-white to-transparent -translate-x-full group-hover:translate-x-full transform skew-x-12" />
-  </motion.div>
-</Link>
+              {/* الأرقام التسلسلية (01 / 02 / 03) */}
+              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                {steps.map((step, idx) => (
+                  <div
+                    key={step.num}
+                    className={`flex flex-col gap-1 ${
+                      idx === 1 ? 'text-amber-400' : 'text-gray-400'
+                    }`}
+                  >
+                    <span className="text-xs font-serif font-bold">{step.num}</span>
+                    <span
+                      className={`text-[10px] font-bold uppercase ${
+                        isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
+                      }`}
+                    >
+                      {step.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </div>
-
         </div>
-      </div>
-
-      {/* الأرقام التسلسلية الجانبية - تم تعديل الألوان لتكون شفافة فوق الأسود */}
-      <div className={`absolute bottom-20 ${isRtl ? 'left-10' : 'right-10'} flex flex-col gap-2`}>
-        <span className="text-[10px] font-bold tracking-widest text-white/10 uppercase">01 — {t.ultraStep1}</span>
-        <span className="text-[10px] font-bold tracking-widest text-yellow-600 uppercase border-l-2 border-yellow-600 pl-4">02 — {t.ultraStep2}</span>
-        <span className="text-[10px] font-bold tracking-widest text-white/10 uppercase">03 — {t.ultraStep3}</span>
       </div>
     </section>
   );

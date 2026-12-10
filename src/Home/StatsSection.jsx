@@ -1,73 +1,94 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
 
 const StatsSection = () => {
-  const [lang, setLang] = useState(localStorage.getItem('appLang') || 'en');
-  
+  const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
+
   useEffect(() => {
     const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
+    window.addEventListener('storage', handleStorageChange);
     const interval = setInterval(handleStorageChange, 500);
-    return () => clearInterval(interval);
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      clearInterval(interval);
+    };
   }, []);
 
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
-  // بيانات الأرقام مربوطة بمفاتيح الترجمة
   const stats = [
-    { id: 1, number: "25+", labelKey: "statYears" },
-    { id: 2, number: "150+", labelKey: "statProjects" },
-    { id: 3, number: "12K+", labelKey: "statFamilies" },
-    { id: 4, number: "09", labelKey: "statCities" },
+    { id: 1, number: '5+', labelKey: 'statYears' },
+    { id: 2, number: '150+', labelKey: 'statProjects' },
+    { id: 3, number: '1K+', labelKey: 'statFamilies' },
+    { id: 4, number: '03', labelKey: 'statCities' },
   ];
 
   return (
-    <section className="relative bg-black py-32 overflow-hidden border-t border-white/5" dir={isRtl ? 'rtl' : 'ltr'}>
-      {/* Watermark خلفية نصية */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none opacity-[0.02] text-[20vw] font-serif whitespace-nowrap text-white uppercase">
-        {isRtl ? t.excellence : "EXCELLENCE"}
+    <section
+      className="relative bg-[#070707] text-white py-28 md:py-32 overflow-hidden border-t border-white/10"
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
+      {/* Subtle Watermark Background */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none opacity-[0.03] text-[11vw] lg:text-[9vw] font-serif whitespace-nowrap text-white uppercase tracking-widest"
+      >
+        {isRtl ? t.excellence : 'EXCELLENCE'}
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-24">
+      <div className="max-w-[1600px] mx-auto px-6 md:px-16 relative z-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 lg:gap-16">
           {stats.map((stat, idx) => (
-            <motion.div 
+            <motion.div
               key={stat.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.15, duration: 0.8 }}
+              transition={{ delay: idx * 0.12, duration: 0.7 }}
               viewport={{ once: true }}
               className="flex flex-col items-center text-center group"
             >
-              <h2 className="text-6xl md:text-8xl font-serif text-white mb-4 tracking-tighter group-hover:scale-110 transition-transform duration-500">
+              <h3 className="text-5xl sm:text-6xl md:text-7xl font-serif text-white mb-4 tracking-tight group-hover:text-amber-400 transition-colors duration-300">
                 {stat.number}
-              </h2>
-              
-              <div className="w-8 h-[1px] bg-white/30 mb-6 group-hover:w-16 group-hover:bg-white transition-all duration-500"></div>
-              
-              <p className="text-[10px] md:text-xs tracking-[0.4em] text-gray-400 uppercase font-bold leading-relaxed">
+              </h3>
+
+              <div className="w-8 h-[1.5px] bg-amber-500/50 mb-5 group-hover:w-16 group-hover:bg-amber-400 transition-all duration-400" />
+
+              <p
+                className={`text-[10px] md:text-xs text-gray-400 uppercase font-bold leading-relaxed ${
+                  isRtl ? 'tracking-[0.12em]' : 'tracking-[0.3em]'
+                }`}
+              >
                 {t[stat.labelKey]}
               </p>
             </motion.div>
           ))}
         </div>
 
-        {/* Footer الخاص بالسكشن */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="mt-32 text-center border-t border-white/10 pt-16"
+        {/* Section Footer */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.35, duration: 0.7 }}
+          className="mt-24 pt-14 border-t border-white/10 text-center max-w-2xl mx-auto"
         >
-          <p className="text-gray-500 font-light text-lg mb-8 italic">
+          <p className="text-gray-400 font-light text-base md:text-lg mb-8 italic leading-relaxed">
             {t.statsLegacyNote}
           </p>
-          <button className="group flex items-center gap-4 mx-auto text-white text-[10px] tracking-[0.5em] uppercase hover:text-gray-400 transition-colors">
-            {t.exploreBtn}
-            <div className={`h-[1px] w-12 bg-white transition-all group-hover:w-20`}></div>
-          </button>
+
+          <Link
+            to="/services-edara"
+            className={`group inline-flex items-center gap-4 text-amber-400 hover:text-white text-[10px] font-bold uppercase transition-colors cursor-pointer ${
+              isRtl ? 'tracking-[0.15em]' : 'tracking-[0.35em]'
+            }`}
+          >
+            <span>{t.exploreBtn}</span>
+            <span className="h-[1px] w-10 bg-amber-500/60 group-hover:w-16 group-hover:bg-white transition-all duration-300" />
+          </Link>
         </motion.div>
       </div>
     </section>

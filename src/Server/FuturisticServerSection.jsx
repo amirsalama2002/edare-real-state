@@ -4,19 +4,26 @@ import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
 
 const FuturisticServerSection = () => {
-  const [lang, setLang] = useState(localStorage.getItem('appLang') || 'en');
+  const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
+    const updateLang = () => {
+      const currentLang = localStorage.getItem('appLang') || 'en';
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
+    };
+
     const handleMouseMove = (e) => {
       setMousePos({ x: e.clientX, y: e.clientY });
     };
-    
+
+    window.addEventListener('storage', updateLang);
     window.addEventListener('mousemove', handleMouseMove);
-    const interval = setInterval(handleStorageChange, 500);
+    const interval = setInterval(updateLang, 500);
+
     return () => {
       clearInterval(interval);
+      window.removeEventListener('storage', updateLang);
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
@@ -24,86 +31,128 @@ const FuturisticServerSection = () => {
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
+  const pillars = [
+    { num: '01', titleKey: 'ultraFeatureTitle1', descKey: 'ultraFeatureDesc1' },
+    { num: '02', titleKey: 'ultraFeatureTitle2', descKey: 'ultraFeatureDesc2' },
+    { num: '03', titleKey: 'ultraFeatureTitle3', descKey: 'ultraFeatureDesc3' },
+  ];
+
+  const highlights = isRtl
+    ? ['سوق عجمان العقاري', 'عقود موثقة', 'عوائد مدروسة', 'استشارات متخصصة']
+    : ['AJMAN_MARKET', 'VERIFIED_DEALS', 'HIGH_ROI', 'DEDICATED_ADVISORY'];
+
   return (
-    <section className="relative min-h-screen bg-[#020202] py-24 flex items-center justify-center overflow-hidden" dir={isRtl ? 'rtl' : 'ltr'}>
-      
-      {/* تأثير الإضاءة التفاعلي خلف المحتوى */}
-      <div 
-        className="pointer-events-none absolute inset-0 z-0 opacity-30 transition-opacity duration-500"
+    <section
+      className="relative min-h-screen bg-[#070707] text-white py-24 md:py-36 flex items-center justify-center overflow-hidden border-t border-white/10"
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
+      {/* Subtle Interactive Gold Spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden md:block absolute inset-0 z-0 opacity-40 transition-opacity duration-500"
         style={{
-          background: `radial-gradient(600px at ${mousePos.x}px ${mousePos.y}px, rgba(29, 78, 216, 0.15), transparent 80%)`,
+          background: `radial-gradient(600px at ${mousePos.x}px ${mousePos.y}px, rgba(245, 158, 11, 0.1), transparent 80%)`,
         }}
       />
 
-      {/* عناصر ديكورية متحركة في الخلفية */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 blur-[120px] rounded-full animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/10 blur-[120px] rounded-full animate-pulse delay-700"></div>
-      </div>
+      {/* Subtle Ambient Gold Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-amber-500/5 blur-[150px] rounded-full pointer-events-none"
+      />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-5xl mx-auto">
-          
-          {/* العنوان الخيالي */}
-          <div className="text-center mb-20">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              className="inline-block px-4 py-1.5 mb-6 border border-blue-500/30 rounded-full bg-blue-500/5 backdrop-blur-md"
-            >
-              <span className="text-blue-400 text-[10px] tracking-[0.5em] font-bold uppercase">
-                {t.ultraTag}
-              </span>
-            </motion.div>
-            <h2 className="text-5xl md:text-8xl font-black text-white mb-6 tracking-tighter">
-              {t.ultraTitle}
-            </h2>
-            <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
-              {t.ultraDesc}
-            </p>
-          </div>
-
-          {/* الكروت الزجاجية (The Glass Grid) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((item) => (
-              <motion.div
-                key={item}
-                whileHover={{ y: -10, scale: 1.02 }}
-                className="relative p-8 rounded-[2.5rem] bg-white/[0.03] border border-white/10 backdrop-blur-xl group overflow-hidden"
-              >
-                {/* تأثير الضوء عند التحويم */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                
-                <div className="relative z-10">
-                  <div className="w-12 h-12 mb-6 rounded-2xl bg-blue-600/20 flex items-center justify-center text-blue-400">
-                    {/* أيقونة تخيلية */}
-                    <span className="font-mono text-xl">0{item}</span>
-                  </div>
-                  <h3 className="text-white text-xl font-bold mb-4">{t[`ultraFeatureTitle${item}`]}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    {t[`ultraFeatureDesc${item}`]}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* الجزء السفلي: الـ Core */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            className="mt-20 p-1 bg-gradient-to-r from-transparent via-blue-500/50 to-transparent rounded-full"
+      <div className="max-w-[1600px] mx-auto px-6 md:px-16 w-full relative z-10">
+        {/* Section Header */}
+        <div className="text-center mb-16 md:mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.65 }}
+            className="inline-block px-4 py-2 mb-6 border border-amber-500/35 rounded-sm bg-[#0d0d0d]"
           >
-            <div className="bg-[#020202] rounded-full py-4 px-10 flex flex-wrap justify-center items-center gap-8 md:gap-16">
-              {['AI_DRIVEN', 'QUANTUM_READY', 'ZERO_LATENCY', 'GLOBAL_EDGE'].map((tech) => (
-                <span key={tech} className="text-[10px] font-mono text-gray-600 tracking-widest hover:text-blue-400 transition-colors cursor-crosshair">
-                  {tech}
-                </span>
-              ))}
-            </div>
+            <span
+              className={`text-amber-400 text-[10px] font-bold uppercase ${
+                isRtl ? 'tracking-[0.14em]' : 'tracking-[0.35em]'
+              }`}
+            >
+              {t.ultraTag}
+            </span>
           </motion.div>
 
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.7, delay: 0.08 }}
+            className="text-4xl sm:text-6xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight uppercase"
+          >
+            {t.ultraTitle}
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.7, delay: 0.16 }}
+            className="text-gray-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed"
+          >
+            {t.ultraDesc}
+          </motion.p>
         </div>
+
+        {/* Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          {pillars.map((item, idx) => (
+            <motion.div
+              key={item.num}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.65, delay: idx * 0.1 }}
+              whileHover={{ y: -6 }}
+              className={`relative p-8 rounded-sm bg-[#0d0d0d] border border-white/10 hover:border-amber-500/45 transition-all duration-300 group overflow-hidden flex flex-col justify-between ${
+                isRtl ? 'text-right' : 'text-left'
+              }`}
+            >
+              <div className="relative z-10">
+                <div className="w-12 h-12 mb-6 rounded-sm border border-amber-500/35 bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-black transition-colors duration-300">
+                  <span className="font-mono text-base font-bold">{item.num}</span>
+                </div>
+
+                <h3 className="text-white text-xl md:text-2xl font-serif mb-3">
+                  {t[item.titleKey]}
+                </h3>
+
+                <p className="text-gray-300 text-sm font-light leading-relaxed">
+                  {t[item.descKey]}
+                </p>
+              </div>
+
+              <div className="w-10 h-[1.5px] bg-amber-500/50 mt-8 group-hover:w-20 group-hover:bg-amber-400 transition-all duration-300" />
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Bottom Highlights Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, delay: 0.2 }}
+          className="mt-14 bg-[#0d0d0d] border border-white/10 rounded-sm py-4 px-6 md:px-10 flex flex-wrap justify-center items-center gap-6 md:gap-12"
+        >
+          {highlights.map((label) => (
+            <span
+              key={label}
+              className={`text-[10px] font-bold text-gray-300 hover:text-amber-400 transition-colors uppercase ${
+                isRtl ? 'tracking-[0.1em]' : 'tracking-[0.24em]'
+              }`}
+            >
+              {label}
+            </span>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
