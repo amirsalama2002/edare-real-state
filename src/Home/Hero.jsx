@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from "react";
 import {
   MessageCircle,
@@ -59,11 +58,11 @@ const Hero = () => {
   const ease = [0.22, 1, 0.36, 1];
 
   const fadeUp = {
-    hidden: { opacity: 0, y: 35 },
+    hidden: { opacity: 0, y: 28 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 1.1, ease }
+      transition: { duration: 1.0, ease }
     }
   };
 
@@ -77,20 +76,17 @@ const Hero = () => {
   return (
     <section
       dir={isRtl ? "rtl" : "ltr"}
-      className="relative w-full h-[100svh] min-h-[650px] overflow-hidden bg-[#080908] text-white"
+      className="relative w-full min-h-[100svh] flex items-center overflow-hidden bg-[#080908] text-white"
     >
-
       {/* ================= BACKGROUND VIDEO ================= */}
-
       <div className="absolute inset-0 overflow-hidden">
-
         <motion.video
           ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          initial={{ scale: shouldReduceMotion ? 1 : 1.12 }}
+          initial={{ scale: shouldReduceMotion ? 1 : 1.1 }}
           animate={{ scale: 1 }}
           transition={{
             duration: 8,
@@ -102,22 +98,20 @@ const Hero = () => {
         </motion.video>
 
         {/* Cinematic dark overlay */}
-
-        <div className="absolute inset-0 bg-black/35" />
+        <div className="absolute inset-0 bg-black/40 sm:bg-black/35" />
 
         <div
           className="absolute inset-0"
           style={{
             background: isRtl
-              ? "linear-gradient(270deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.48) 45%, rgba(0,0,0,.12) 100%)"
-              : "linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.48) 45%, rgba(0,0,0,.12) 100%)"
+              ? "linear-gradient(270deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.55) 52%, rgba(0,0,0,.18) 100%)"
+              : "linear-gradient(90deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.55) 52%, rgba(0,0,0,.18) 100%)"
           }}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/45" />
 
         {/* Golden ambient lighting */}
-
         <motion.div
           animate={
             shouldReduceMotion
@@ -135,119 +129,106 @@ const Hero = () => {
               "radial-gradient(ellipse at 65% 45%, rgba(191,155,104,.18), transparent 55%)"
           }}
         />
-
       </div>
 
       {/* ================= ARCHITECTURAL DETAILS ================= */}
-
       <div className="absolute inset-0 pointer-events-none z-[1]">
-
-        <div className="absolute top-0 bottom-0 left-[8%] border-l border-white/[0.07]" />
-
-        <div className="absolute top-0 bottom-0 right-[8%] border-l border-white/[0.07]" />
-
-        <div className="absolute top-[15%] left-[8%] right-[8%] h-px bg-white/[0.06]" />
-
-        <div className="absolute bottom-[14%] left-[8%] right-[8%] h-px bg-white/[0.06]" />
-
+        <div className="hidden sm:block absolute top-0 bottom-0 left-[8%] border-l border-white/[0.07]" />
+        <div className="hidden sm:block absolute top-0 bottom-0 right-[8%] border-l border-white/[0.07]" />
+        <div className="hidden sm:block absolute top-[15%] left-[8%] right-[8%] h-px bg-white/[0.06]" />
+        <div className="hidden sm:block absolute bottom-[14%] left-[8%] right-[8%] h-px bg-white/[0.06]" />
       </div>
 
       {/* ================= HERO CONTENT ================= */}
-
       <div
-        className={`absolute z-10 top-1/2 -translate-y-1/2 w-full max-w-[1600px] px-7 sm:px-12 lg:px-24 ${
-          isRtl ? "right-0 text-right" : "left-0 text-left"
+        className={`relative z-10 w-full max-w-[1600px] mx-auto pt-24 pb-24 sm:py-28 px-5 sm:px-12 lg:px-24 ${
+          isRtl ? "text-right" : "text-left"
         }`}
       >
-
         {/* Eyebrow */}
-
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="flex items-center gap-4 mb-7 md:mb-9"
+          className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-7 md:mb-9"
         >
+          <span className="w-7 sm:w-10 md:w-16 h-px bg-[#C9A878]" />
 
-          <span className="w-10 md:w-16 h-px bg-[#C9A878]" />
-
-          <span className="text-[#D5BB94] text-[9px] md:text-[11px] font-semibold tracking-[0.32em] uppercase">
+          <span
+            className={`text-[#D5BB94] text-[9px] sm:text-[10px] md:text-[11px] font-semibold uppercase ${
+              isRtl ? "tracking-[0.14em]" : "tracking-[0.26em] sm:tracking-[0.32em]"
+            }`}
+          >
             {t.heroSubtitle}
           </span>
-
         </motion.div>
 
         {/* Main heading */}
-
         <div className="overflow-hidden">
-
           <motion.h1
-            initial={{ opacity: 0, y: 90 }}
+            initial={{ opacity: 0, y: 65 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 1.3,
+              duration: 1.2,
               delay: 0.15,
               ease
             }}
-            className="font-serif font-normal text-[clamp(3.5rem,8.5vw,8.5rem)] leading-[0.91] tracking-[-0.055em] max-w-[1000px] mb-8 md:mb-10"
+            className={`font-serif font-normal text-[clamp(2.35rem,7.8vw,8.5rem)] max-w-[1000px] mb-5 sm:mb-8 md:mb-10 ${
+              isRtl
+                ? "leading-[1.12] tracking-[-0.015em]"
+                : "leading-[0.98] sm:leading-[0.92] tracking-[-0.03em] sm:tracking-[-0.055em]"
+            }`}
           >
-
             <span className="block text-[#F5F1E9]">
               {t.heroTitlePart1}
             </span>
 
-            <span className="block italic font-light text-[#C9B69B] mt-2">
+            <span className="block italic font-light text-[#C9B69B] mt-1 sm:mt-2">
               {t.heroTitlePart2}
             </span>
-
           </motion.h1>
-
         </div>
 
         {/* Description */}
-
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            delay: 0.55,
-            duration: 1,
+            delay: 0.45,
+            duration: 0.95,
             ease
           }}
-          className={`flex items-center gap-4 mb-10 ${
-            isRtl ? "justify-start" : "justify-start"
-          }`}
+          className="flex items-start sm:items-center gap-3 sm:gap-4 mb-6 sm:mb-10"
         >
+          <div className="w-0.5 sm:w-1 h-9 sm:h-10 bg-[#C9A878] shrink-0 mt-0.5 sm:mt-0" />
 
-          <div className="w-1 h-10 bg-[#C9A878]" />
-
-          <p className="text-white/65 text-xs md:text-sm font-light tracking-wide max-w-md leading-7">
+          <p className="text-white/75 text-xs sm:text-sm font-light tracking-normal max-w-md leading-6 sm:leading-7">
             {isRtl
               ? "اكتشف فرصاً عقارية استثنائية تجمع بين الفخامة والقيمة الاستثمارية."
               : "Discover exceptional properties and investment opportunities designed around your future."}
           </p>
-
         </motion.div>
 
         {/* CTA BUTTONS */}
-
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            delay: 0.75,
-            duration: 1,
+            delay: 0.65,
+            duration: 0.95,
             ease
           }}
-          className="flex flex-col sm:flex-row gap-4"
+          className="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-sm sm:max-w-none"
         >
-
           <Link
             to="/properties/ajman"
-            className="group relative min-h-[58px] px-9 flex items-center justify-center gap-8 bg-[#C4A477] text-[#11100D] overflow-hidden transition-all duration-500 hover:bg-[#E0C59C] no-underline"
+            className="group relative min-h-[50px] sm:min-h-[58px] px-6 sm:px-9 flex items-center justify-between sm:justify-center gap-6 sm:gap-8 bg-[#C4A477] text-[#11100D] overflow-hidden transition-all duration-500 hover:bg-[#E0C59C] no-underline"
           >
-
-            <span className="relative z-10 text-[9px] font-bold tracking-[0.22em] uppercase">
+            <span
+              className={`relative z-10 text-[10px] sm:text-[9px] font-bold uppercase ${
+                isRtl ? "tracking-[0.08em]" : "tracking-[0.2em] sm:tracking-[0.22em]"
+              }`}
+            >
               {t.exploreBtn}
             </span>
 
@@ -257,15 +238,18 @@ const Hero = () => {
                 isRtl ? "rotate-180" : ""
               }`}
             />
-
           </Link>
 
           <button
+            type="button"
             onClick={() => setIsModalOpen(true)}
-            className="group min-h-[58px] px-9 flex items-center justify-center gap-8 border border-white/30 bg-white/[0.04] backdrop-blur-md text-white transition-all duration-500 hover:bg-white hover:text-black"
+            className="group min-h-[50px] sm:min-h-[58px] px-6 sm:px-9 flex items-center justify-between sm:justify-center gap-6 sm:gap-8 border border-white/30 bg-white/[0.06] backdrop-blur-md text-white transition-all duration-500 hover:bg-white hover:text-black cursor-pointer"
           >
-
-            <span className="text-[9px] font-bold tracking-[0.22em] uppercase">
+            <span
+              className={`text-[10px] sm:text-[9px] font-bold uppercase ${
+                isRtl ? "tracking-[0.08em]" : "tracking-[0.2em] sm:tracking-[0.22em]"
+              }`}
+            >
               {t.contactBtn}
             </span>
 
@@ -275,21 +259,16 @@ const Hero = () => {
                 isRtl ? "rotate-180" : ""
               }`}
             />
-
           </button>
-
         </motion.div>
-
       </div>
 
       {/* ================= SIDE CONTACT BUTTONS ================= */}
-
       <div
         className={`hidden md:flex fixed top-1/2 -translate-y-1/2 z-40 flex-col gap-3 ${
           isRtl ? "left-7" : "right-7"
         }`}
       >
-
         <FloatingButton
           icon={<Phone size={17} />}
           label={t.callUs}
@@ -315,41 +294,38 @@ const Hero = () => {
           href={contactInfo.brochureUrl}
           external
         />
-
       </div>
 
       {/* ================= MOBILE CONTACT BAR ================= */}
-
-      <div className="md:hidden absolute bottom-7 left-1/2 -translate-x-1/2 z-40 flex gap-3">
-
+      <div className="md:hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3">
         <MobileButton
-          icon={<Phone size={19} />}
+          icon={<Phone size={17} />}
           href={`tel:+${contactInfo.phone}`}
+          label={t.callUs || "Call"}
         />
 
         <MobileButton
-          icon={<MessageCircle size={20} />}
+          icon={<MessageCircle size={18} />}
           href={`https://wa.me/${contactInfo.whatsapp}`}
+          label={t.whatsapp || "WhatsApp"}
+          external
         />
 
         <MobileButton
-          icon={<Mail size={19} />}
+          icon={<Mail size={17} />}
           href={`mailto:${contactInfo.email}`}
+          label={t.emailUs || "Email"}
         />
-
       </div>
 
       {/* ================= BOTTOM INFORMATION ================= */}
-
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.3, duration: 1 }}
         className="absolute bottom-9 left-0 right-0 px-8 md:px-24 z-10 hidden md:flex justify-between items-end pointer-events-none"
       >
-
         <div className="flex flex-col gap-2">
-
           <span className="text-[8px] tracking-[0.35em] text-white/40 uppercase">
             {isRtl ? "الموقع" : "LOCATION"}
           </span>
@@ -357,14 +333,13 @@ const Hero = () => {
           <span className="text-[10px] tracking-[0.2em] text-white/80">
             AJMAN, UNITED ARAB EMIRATES
           </span>
-
         </div>
 
         <button
+          type="button"
           onClick={scrollDown}
-          className="pointer-events-auto flex flex-col items-center gap-3 text-white/60 hover:text-[#D5B681] transition-colors"
+          className="pointer-events-auto flex flex-col items-center gap-3 text-white/60 hover:text-[#D5B681] transition-colors cursor-pointer"
         >
-
           <span className="text-[8px] tracking-[0.3em] uppercase">
             {isRtl ? "اكتشف المزيد" : "SCROLL TO DISCOVER"}
           </span>
@@ -380,11 +355,9 @@ const Hero = () => {
           >
             <ChevronDown size={19} strokeWidth={1} />
           </motion.div>
-
         </button>
 
         <div className="flex flex-col gap-2 text-right">
-
           <span className="text-[8px] tracking-[0.35em] text-white/40 uppercase">
             ESTATE & INVESTMENT
           </span>
@@ -392,22 +365,17 @@ const Hero = () => {
           <span className="text-[10px] tracking-[0.2em] text-white/80">
             EDARA REAL ESTATE
           </span>
-
         </div>
-
       </motion.div>
 
       {/* ================= MODAL ================= */}
-
       <RegisterModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
       />
-
     </section>
   );
 };
-
 
 /* ================= FLOATING BUTTON ================= */
 
@@ -419,7 +387,6 @@ const FloatingButton = ({ icon, label, href, external }) => (
     aria-label={label}
     className="group relative flex items-center justify-center no-underline"
   >
-
     <span className="absolute right-[75px] px-4 py-2 bg-[#C4A477] text-[#111] text-[9px] font-bold uppercase tracking-widest whitespace-nowrap opacity-0 translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none">
       {label}
     </span>
@@ -427,17 +394,18 @@ const FloatingButton = ({ icon, label, href, external }) => (
     <div className="w-[52px] h-[52px] rounded-full border border-white/20 bg-black/30 backdrop-blur-xl flex items-center justify-center text-white/80 transition-all duration-500 group-hover:bg-[#C4A477] group-hover:text-black group-hover:border-[#C4A477] group-hover:scale-110">
       {icon}
     </div>
-
   </a>
 );
 
-
 /* ================= MOBILE BUTTON ================= */
 
-const MobileButton = ({ icon, href }) => (
+const MobileButton = ({ icon, href, label, external }) => (
   <a
     href={href}
-    className="w-12 h-12 rounded-full flex items-center justify-center bg-black/50 backdrop-blur-xl border border-white/20 text-white"
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    aria-label={label}
+    className="w-11 h-11 rounded-full flex items-center justify-center bg-black/65 backdrop-blur-xl border border-amber-500/30 text-white active:scale-95 transition-transform"
   >
     {icon}
   </a>

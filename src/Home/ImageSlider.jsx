@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
@@ -16,8 +16,9 @@ const sliderData = [
 
 function ImageSlider() {
   const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
-  const [index, setIndex] = useState(0);
-  const [itemsToShow, setItemsToShow] = useState(3);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hoveredDataIndex, setHoveredDataIndex] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const handleStorageChange = () => {
@@ -25,18 +26,16 @@ function ImageSlider() {
     };
     window.addEventListener('storage', handleStorageChange);
 
-    const updateItems = () => {
-      if (window.innerWidth < 768) setItemsToShow(1);
-      else if (window.innerWidth < 1100) setItemsToShow(2);
-      else setItemsToShow(3);
+    const checkViewport = () => {
+      setIsMobile(window.innerWidth < 1024);
     };
-    updateItems();
-    window.addEventListener('resize', updateItems);
+    checkViewport();
+    window.addEventListener('resize', checkViewport);
 
     const interval = setInterval(handleStorageChange, 500);
     return () => {
       window.removeEventListener('storage', handleStorageChange);
-      window.removeEventListener('resize', updateItems);
+      window.removeEventListener('resize', checkViewport);
       clearInterval(interval);
     };
   }, []);
@@ -45,35 +44,51 @@ function ImageSlider() {
   const isRtl = lang === 'ar';
 
   const handleNext = () => {
-    setIndex((prev) => (prev + 1) % sliderData.length);
+    setHoveredDataIndex(null);
+    setActiveIndex((prev) => (prev + 1) % sliderData.length);
   };
 
   const handlePrev = () => {
-    setIndex((prev) => (prev - 1 + sliderData.length) % sliderData.length);
+    setHoveredDataIndex(null);
+    setActiveIndex((prev) => (prev - 1 + sliderData.length) % sliderData.length);
   };
 
+  // إيقاف المؤقت التلقائي مؤقتاً أثناء الوقوف بالماوس على صورة
   useEffect(() => {
-    const timer = setInterval(handleNext, 5000);
+    if (hoveredDataIndex !== null || isMobile) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % sliderData.length);
+    }, 5500);
     return () => clearInterval(timer);
-  }, []);
+  }, [hoveredDataIndex, isMobile]);
 
-  const getVisibleItems = () => {
-    const items = [];
-    for (let i = 0; i < itemsToShow; i++) {
-      items.push(sliderData[(index + i) % sliderData.length]);
-    }
-    return items;
-  };
+  // البطاقة الموسّعة: لو واقف على صورة بتكبر هي، ولو مش واقف بتكون الصورة الأساسية (activeIndex)
+  const featuredDataIndex = hoveredDataIndex !== null ? hoveredDataIndex : activeIndex;
+
+  const desktopStripCount = 5;
+  const visibleDesktopItems = Array.from({ length: desktopStripCount }, (_, offset) => {
+    const dataIndex = (activeIndex + offset) % sliderData.length;
+    return {
+      ...sliderData[dataIndex],
+      dataIndex,
+      isFeatured: dataIndex === featuredDataIndex,
+    };
+  });
+
+  const currentMobileItem = sliderData[activeIndex];
 
   return (
-    <section className="bg-[#070707] text-white py-24 md:py-28 overflow-hidden" dir={isRtl ? 'rtl' : 'ltr'}>
+    <section
+      className="bg-[#070707] text-white py-24 md:py-28 overflow-hidden border-t border-white/10"
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
       {/* Header Section */}
       <div className="max-w-[1600px] mx-auto px-6 md:px-12 text-center mb-14 md:mb-16">
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className={`text-[10px] font-bold uppercase text-amber-500/90 mb-3 block ${
+          className={`text-[10px] font-bold uppercase text-amber-400 mb-3 block ${
             isRtl ? 'tracking-[0.15em]' : 'tracking-[0.35em]'
           }`}
         >
@@ -89,91 +104,177 @@ function ImageSlider() {
           {t.launches}
         </motion.h2>
 
-        <div className="w-16 h-[1px] bg-amber-500/40 mx-auto" />
+        <div className="w-16 h-[1px] bg-amber-500/50 mx-auto" />
       </div>
 
-      {/* Cards Grid / Slider Area */}
+      {/* Gallery Area */}
       <div className="max-w-[1600px] mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {getVisibleItems().map((item, idx) => (
-              <motion.article
-                key={`${item.id}-${idx}`}
-                layout
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -18 }}
-                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative h-[440px] md:h-[520px] rounded-sm overflow-hidden border border-white/10 hover:border-amber-500/40 transition-colors duration-500 cursor-pointer bg-neutral-950"
+        {isMobile ? (
+          /* عرض الموبايل: بطاقة واضحة ومريحة بدون ضغط */
+          <div className="relative">
+            <motion.article
+              key={currentMobileItem.id}
+              initial={{ opacity: 0.45, scale: 0.985 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="relative h-[420px] sm:h-[470px] rounded-sm overflow-hidden border border-amber-500/35 bg-[#0c0c0c] shadow-2xl"
+            >
+              <img
+                src={currentMobileItem.image}
+                alt={t[currentMobileItem.titleKey] || 'Property'}
+                className="w-full h-full object-cover"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15" />
+
+              {/* شارة نوع العقار */}
+              <div
+                className={`absolute top-4 ${
+                  isRtl ? 'right-4' : 'left-4'
+                } bg-black/75 backdrop-blur-md border border-amber-500/35 px-3 py-1.5 rounded-sm`}
               >
-                {/* Property Image */}
+                <span
+                  className={`text-[10px] font-bold uppercase text-amber-400 block ${
+                    isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
+                  }`}
+                >
+                  {t[currentMobileItem.typeKey] || 'PROPERTIES'}
+                </span>
+              </div>
+
+              {/* عداد الشرائح */}
+              <div
+                className={`absolute top-4 ${
+                  isRtl ? 'left-4' : 'right-4'
+                } bg-black/75 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-sm text-[11px] font-mono text-gray-200`}
+                dir="ltr"
+              >
+                {activeIndex + 1} / {sliderData.length}
+              </div>
+
+              {/* بيانات المشروع */}
+              <div
+                className={`absolute inset-x-0 bottom-0 p-6 ${
+                  isRtl ? 'text-right' : 'text-left'
+                }`}
+              >
+                <p
+                  className={`text-[10px] font-semibold uppercase text-amber-400/90 mb-1.5 ${
+                    isRtl ? 'tracking-[0.08em]' : 'tracking-[0.22em]'
+                  }`}
+                >
+                  {t[currentMobileItem.projectKey] || 'AJMAN'}
+                </p>
+
+                <h3 className="text-2xl sm:text-3xl font-serif text-white leading-snug mb-3">
+                  {t[currentMobileItem.titleKey] || 'Luxury Property'}
+                </h3>
+
+                <div className="w-12 h-[1.5px] bg-amber-500/80" />
+              </div>
+            </motion.article>
+          </div>
+        ) : (
+          /* عرض الديسكتوب: نفس تصميم الصورة مع وضوح عالٍ وتكبير عند الوقوف وتصغير للأساسية */
+          <div
+            onMouseLeave={() => setHoveredDataIndex(null)}
+            className="flex items-stretch gap-3 h-[520px] xl:h-[560px]"
+          >
+            {visibleDesktopItems.map((item) => (
+              <motion.article
+                key={item.id}
+                layout
+                onMouseEnter={() => setHoveredDataIndex(item.dataIndex)}
+                onClick={() => {
+                  setActiveIndex(item.dataIndex);
+                  setHoveredDataIndex(null);
+                }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className={`relative rounded-sm overflow-hidden cursor-pointer border transition-colors duration-400 ${
+                  item.isFeatured
+                    ? 'flex-[4.2] border-amber-500/50 shadow-2xl'
+                    : 'flex-[0.85] border-white/15 hover:border-amber-500/35'
+                } bg-[#0c0c0c]`}
+              >
                 <img
                   src={item.image}
                   alt={t[item.titleKey] || 'Property'}
-                  className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                  className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+                    item.isFeatured ? 'scale-100' : 'scale-105 brightness-95 contrast-105'
+                  }`}
                 />
 
-                {/* Top Badge */}
+                {/* تدرج خفيف يحافظ على وضوح الصورة ويبرز النصوص */}
                 <div
-                  className={`absolute top-4 ${
-                    isRtl ? 'right-4' : 'left-4'
-                  } z-20 bg-black/75 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-sm`}
-                >
-                  <span
-                    className={`text-[10px] font-bold uppercase text-amber-400 block ${
-                      isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
-                    }`}
-                  >
-                    {t[item.typeKey] || 'PROPERTIES'}
-                  </span>
-                </div>
-
-                {/* Dark Bottom Gradient for Crystal-Clear Text Contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent z-10" />
-
-                {/* Bottom Content */}
-                <div
-                  className={`absolute inset-x-0 bottom-0 p-6 md:p-8 z-20 ${
-                    isRtl ? 'text-right' : 'text-left'
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    item.isFeatured
+                      ? 'bg-gradient-to-t from-black/85 via-black/25 to-transparent'
+                      : 'bg-gradient-to-t from-black/65 via-black/15 to-transparent'
                   }`}
-                >
-                  <p
-                    className={`text-[10px] font-semibold uppercase text-gray-300 mb-2 ${
-                      isRtl ? 'tracking-[0.08em]' : 'tracking-[0.25em]'
-                    }`}
-                  >
-                    {t[item.projectKey] || 'AJMAN'}
-                  </p>
+                />
 
-                  <h3 className="text-2xl md:text-3xl font-serif text-white leading-snug mb-4">
-                    {t[item.titleKey] || 'Luxury Property'}
-                  </h3>
+                {/* تفاصيل البطاقة المكبّرة فقط */}
+                {item.isFeatured && (
+                  <>
+                    <div
+                      className={`absolute top-5 ${
+                        isRtl ? 'right-5' : 'left-5'
+                      } bg-black/75 backdrop-blur-md border border-amber-500/35 px-3.5 py-1.5 rounded-sm`}
+                    >
+                      <span
+                        className={`text-[10px] font-bold uppercase text-amber-400 block ${
+                          isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
+                        }`}
+                      >
+                        {t[item.typeKey] || 'PROPERTIES'}
+                      </span>
+                    </div>
 
-                  <div className="w-10 h-[1.5px] bg-amber-500/70 group-hover:w-20 transition-all duration-500" />
-                </div>
+                    <div
+                      className={`absolute inset-x-0 bottom-0 p-7 xl:p-9 ${
+                        isRtl ? 'text-right' : 'text-left'
+                      }`}
+                    >
+                      <p
+                        className={`text-[11px] font-semibold uppercase text-amber-400/90 mb-2 ${
+                          isRtl ? 'tracking-[0.1em]' : 'tracking-[0.25em]'
+                        }`}
+                      >
+                        {t[item.projectKey] || 'AJMAN'}
+                      </p>
+
+                      <h3 className="text-3xl xl:text-4xl font-serif text-white leading-tight mb-4">
+                        {t[item.titleKey] || 'Luxury Property'}
+                      </h3>
+
+                      <div className="w-16 h-[1.5px] bg-amber-500/80" />
+                    </div>
+                  </>
+                )}
               </motion.article>
             ))}
-          </AnimatePresence>
-        </div>
+          </div>
+        )}
 
         {/* Controls: Arrows + Indicators */}
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-6" dir="ltr">
-          {/* Indicators */}
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-6" dir="ltr">
           <div className="flex items-center gap-2.5">
             {sliderData.map((_, i) => (
               <button
                 key={i}
                 type="button"
                 aria-label={`Go to slide ${i + 1}`}
-                onClick={() => setIndex(i)}
-                className={`h-[3px] rounded-full cursor-pointer transition-all duration-400 ${
-                  index === i ? 'w-12 bg-amber-500' : 'w-5 bg-white/20 hover:bg-white/40'
+                onClick={() => {
+                  setHoveredDataIndex(null);
+                  setActiveIndex(i);
+                }}
+                className={`h-[3px] rounded-full cursor-pointer transition-all duration-300 ${
+                  activeIndex === i ? 'w-12 bg-amber-500' : 'w-5 bg-white/20 hover:bg-white/40'
                 }`}
               />
             ))}
           </div>
 
-          {/* Prev / Next Buttons */}
           <div className="flex items-center gap-3">
             <button
               type="button"
