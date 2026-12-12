@@ -40,7 +40,7 @@ const VisionSection = () => {
             <div className="relative h-[460px] md:h-[620px] overflow-hidden rounded-sm border border-white/10 bg-neutral-950 shadow-2xl">
               <motion.img
                 style={{ y }}
-                src="/imgse/edara8.jpg"
+                src="/imgse/edara8.jpeg"
                 className="w-full h-full object-cover scale-110"
                 alt="Luxury Architecture in Ajman"
               />
