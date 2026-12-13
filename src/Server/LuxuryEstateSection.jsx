@@ -108,7 +108,7 @@ const LuxuryEstateSection = () => {
               className="relative group overflow-hidden rounded-tr-[80px] border-l-4 border-yellow-600"
             >
               <img
-                src="/imgse/edara21.avif"
+                src="/imgse/edara21.webp"
                 loading="lazy"
                 decoding="async"
                 alt={towerImageAlt}

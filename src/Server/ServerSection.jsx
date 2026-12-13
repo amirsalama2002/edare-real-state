@@ -66,7 +66,7 @@ const ServerSection = () => {
             <div className="relative h-[440px] sm:h-[520px] md:h-[580px] overflow-hidden rounded-sm shadow-2xl bg-neutral-950 border border-white/10 hover:border-amber-500/40 transition-colors duration-500 group">
               <motion.img
                 style={{ y }}
-                src="/imgse/edara18.avif"
+                src="/imgse/edara18.webp"
                 // srcSet="https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=1260 1260w"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 loading="lazy"

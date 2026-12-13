@@ -70,7 +70,7 @@ const PhilosophySection = () => {
               } w-4/5 h-4/5 rounded-sm overflow-hidden border border-white/10 bg-neutral-950 shadow-2xl group`}
             >
               <img
-                src="/imgse/edara13.avif"
+                src="/imgse/edara13.webp"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
@@ -92,7 +92,7 @@ const PhilosophySection = () => {
               } w-3/5 h-3/5 rounded-sm overflow-hidden border-4 border-[#070707] ring-1 ring-amber-500/35 shadow-2xl z-20 bg-neutral-900 group`}
             >
               <img
-                src="/imgse/edara12.avif"
+                src="/imgse/edara12.webp"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
