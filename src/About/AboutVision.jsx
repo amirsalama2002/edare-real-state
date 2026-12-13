@@ -36,7 +36,7 @@ const AboutVision = ({ t, isRtl }) => {
               className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/10 bg-neutral-950 shadow-2xl"
             >
              <img
-  src="/imgse/edara20.jpg"
+  src="/imgse/edara20.avif"
   loading="lazy"
   decoding="async"
   alt={isRtl ? 'القيادة التنفيذية لإدارة العقارات' : 'EDARA Leadership'}
