@@ -35,15 +35,13 @@ const AboutVision = ({ t, isRtl }) => {
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
               className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/10 bg-neutral-950 shadow-2xl"
             >
-              <img
-                src="../../public/imgse/edara20.jpg"
-                // srcSet="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=600 600w, https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200 1200w"
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                loading="lazy"
-                decoding="async"
-                alt={isRtl ? 'القيادة التنفيذية لإدارة العقارات' : 'EDARA Leadership'}
-                className="w-full h-full object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-105"
-              />
+             <img
+  src="/imgse/edara20.jpg"
+  loading="lazy"
+  decoding="async"
+  alt={isRtl ? 'القيادة التنفيذية لإدارة العقارات' : 'EDARA Leadership'}
+  className="w-full h-full object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-105"
+/>
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 pointer-events-none"
