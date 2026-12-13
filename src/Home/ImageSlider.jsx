@@ -5,13 +5,13 @@ import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
 
 const sliderData = [
-  { id: 1, image: '/imgse/edara1.avif', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
-  { id: 2, image: '/imgse/edara2.avif', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
-  { id: 3, image: '/imgse/edara3.avif', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
-  { id: 4, image: '/imgse/edara4.avif', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
-  { id: 5, image: '/imgse/edara5.avif', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
-  { id: 6, image: '/imgse/edara6.avif', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
-  { id: 7, image: '/imgse/edara7.avif', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
+  { id: 1, image: '/imgse/edara1.webp', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
+  { id: 2, image: '/imgse/edara2.webp', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
+  { id: 3, image: '/imgse/edara3.webp', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
+  { id: 4, image: '/imgse/edara4.webp', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
+  { id: 5, image: '/imgse/edara5.webp', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
+  { id: 6, image: '/imgse/edara6.webp', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
+  { id: 7, image: '/imgse/edara7.webp', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
 ];
 
 function ImageSlider() {
