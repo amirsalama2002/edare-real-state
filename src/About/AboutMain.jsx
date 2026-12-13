@@ -86,7 +86,7 @@ const AboutMain = () => {
           >
             <div className="aspect-[4/5] bg-neutral-900 rounded-sm overflow-hidden">
               <img
-                src="/imgse/edara9.avif"
+                src="/imgse/edara9.webp"
                 loading="eager"
                 decoding="async"
                 alt={aboutImageAlt}

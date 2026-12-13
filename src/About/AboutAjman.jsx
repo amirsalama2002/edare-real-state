@@ -49,7 +49,7 @@ const AboutAjman = ({ t, isRtl }) => {
                   className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25 z-10 pointer-events-none"
                 />
                 <img
-                  src="/imgse/edara11.avif"
+                  src="/imgse/edara11.webp"
                   loading="lazy"
                   decoding="async"
                   alt={mainImageAlt}
@@ -68,7 +68,7 @@ const AboutAjman = ({ t, isRtl }) => {
                 } w-48 md:w-56 h-56 md:h-64 border-4 border-[#070707] ring-1 ring-amber-500/35 shadow-2xl overflow-hidden z-20 rounded-sm bg-neutral-900`}
               >
                 <img
-                  src="/imgse/edara10.avif"
+                  src="/imgse/edara10.webp"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
