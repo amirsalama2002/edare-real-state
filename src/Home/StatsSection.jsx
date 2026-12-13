@@ -4,11 +4,21 @@ import { Link } from 'react-router-dom';
 import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
 
+const stats = [
+  { id: 1, number: '5+', labelKey: 'statYears' },
+  { id: 2, number: '150+', labelKey: 'statProjects' },
+  { id: 3, number: '1K+', labelKey: 'statFamilies' },
+  { id: 4, number: '03', labelKey: 'statCities' },
+];
+
 const StatsSection = () => {
   const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
 
   useEffect(() => {
-    const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
+    const handleStorageChange = () => {
+      const currentLang = localStorage.getItem('appLang') || 'en';
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
+    };
     window.addEventListener('storage', handleStorageChange);
     const interval = setInterval(handleStorageChange, 500);
     return () => {
@@ -20,18 +30,16 @@ const StatsSection = () => {
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
-  const stats = [
-    { id: 1, number: '5+', labelKey: 'statYears' },
-    { id: 2, number: '150+', labelKey: 'statProjects' },
-    { id: 3, number: '1K+', labelKey: 'statFamilies' },
-    { id: 4, number: '03', labelKey: 'statCities' },
-  ];
-
   return (
     <section
+      aria-labelledby="stats-section-heading"
       className="relative bg-[#070707] text-white py-28 md:py-32 overflow-hidden border-t border-white/10"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
+      <h2 id="stats-section-heading" className="sr-only">
+        {isRtl ? 'إحصائيات وأرقام إدارة العقارية' : 'Edara Real Estate Key Statistics'}
+      </h2>
+
       {/* Subtle Watermark Background */}
       <div
         aria-hidden="true"
@@ -41,7 +49,7 @@ const StatsSection = () => {
       </div>
 
       <div className="max-w-[1600px] mx-auto px-6 md:px-16 relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 lg:gap-16">
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 lg:gap-16">
           {stats.map((stat, idx) => (
             <motion.div
               key={stat.id}
@@ -51,22 +59,25 @@ const StatsSection = () => {
               viewport={{ once: true }}
               className="flex flex-col items-center text-center group"
             >
-              <h3 className="text-5xl sm:text-6xl md:text-7xl font-serif text-white mb-4 tracking-tight group-hover:text-amber-400 transition-colors duration-300">
+              <dd className="text-5xl sm:text-6xl md:text-7xl font-serif text-white mb-4 tracking-tight group-hover:text-amber-400 transition-colors duration-300">
                 {stat.number}
-              </h3>
+              </dd>
 
-              <div className="w-8 h-[1.5px] bg-amber-500/50 mb-5 group-hover:w-16 group-hover:bg-amber-400 transition-all duration-400" />
+              <div
+                aria-hidden="true"
+                className="w-8 h-[1.5px] bg-amber-500/50 mb-5 group-hover:w-16 group-hover:bg-amber-400 transition-all duration-400"
+              />
 
-              <p
+              <dt
                 className={`text-[10px] md:text-xs text-gray-400 uppercase font-bold leading-relaxed ${
                   isRtl ? 'tracking-[0.12em]' : 'tracking-[0.3em]'
                 }`}
               >
                 {t[stat.labelKey]}
-              </p>
+              </dt>
             </motion.div>
           ))}
-        </div>
+        </dl>
 
         {/* Section Footer */}
         <motion.div
@@ -87,7 +98,10 @@ const StatsSection = () => {
             }`}
           >
             <span>{t.exploreBtn}</span>
-            <span className="h-[1px] w-10 bg-amber-500/60 group-hover:w-16 group-hover:bg-white transition-all duration-300" />
+            <span
+              aria-hidden="true"
+              className="h-[1px] w-10 bg-amber-500/60 group-hover:w-16 group-hover:bg-white transition-all duration-300"
+            />
           </Link>
         </motion.div>
       </div>

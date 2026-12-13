@@ -36,6 +36,7 @@ const PhilosophySection = () => {
 
   return (
     <section
+      aria-labelledby="philosophy-section-heading"
       className="relative py-24 md:py-36 bg-[#070707] text-white overflow-hidden border-t border-white/10"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
@@ -69,11 +70,16 @@ const PhilosophySection = () => {
               } w-4/5 h-4/5 rounded-sm overflow-hidden border border-white/10 bg-neutral-950 shadow-2xl group`}
             >
               <img
-                src="/imgse/edara13.jpg"
+                src="/imgse/edara13.avif"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                 alt={isRtl ? 'عمارة حديثة في عجمان' : 'Modern Architecture in Ajman'}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15 pointer-events-none" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15 pointer-events-none"
+              />
             </motion.div>
 
             <motion.div
@@ -86,11 +92,16 @@ const PhilosophySection = () => {
               } w-3/5 h-3/5 rounded-sm overflow-hidden border-4 border-[#070707] ring-1 ring-amber-500/35 shadow-2xl z-20 bg-neutral-900 group`}
             >
               <img
-                src="/imgse/edara12.jpg"
+                src="/imgse/edara12.avif"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                 alt={isRtl ? 'تصميم داخلي عقاري فاخر' : 'Luxury Interior Design'}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none"
+              />
             </motion.div>
           </div>
 
@@ -110,7 +121,10 @@ const PhilosophySection = () => {
                 {t.philosophyTag}
               </span>
 
-              <h2 className="text-3xl sm:text-5xl md:text-6xl font-serif font-bold mb-6 leading-tight text-white">
+              <h2
+                id="philosophy-section-heading"
+                className="text-3xl sm:text-5xl md:text-6xl font-serif font-bold mb-6 leading-tight text-white"
+              >
                 <span className="block">{firstPart}</span>
                 {restPart && (
                   <span className="block text-amber-400 italic mt-1">{restPart}</span>
@@ -126,28 +140,28 @@ const PhilosophySection = () => {
               </p>
 
               {/* العدادات */}
-              <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-7 border-t border-white/10">
+              <dl className="grid grid-cols-3 gap-4 sm:gap-6 pt-7 border-t border-white/10">
                 {stats.map((stat, index) => (
                   <div
                     key={index}
                     className="bg-[#0d0d0d] border border-white/10 hover:border-amber-500/35 p-4 sm:p-5 rounded-sm transition-colors duration-300"
                   >
-                    <h3
+                    <dd
                       dir="ltr"
                       className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-white mb-1"
                     >
                       {stat.num}
-                    </h3>
-                    <p
+                    </dd>
+                    <dt
                       className={`text-[10px] text-amber-400 font-bold uppercase leading-snug ${
                         isRtl ? 'tracking-[0.06em]' : 'tracking-[0.18em]'
                       }`}
                     >
                       {stat.label}
-                    </p>
+                    </dt>
                   </div>
                 ))}
-              </div>
+              </dl>
             </motion.div>
           </div>
         </div>

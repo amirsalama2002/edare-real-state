@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import {
   MessageCircle,
   Phone,
@@ -12,8 +12,9 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 import en from "../i18n/en.json";
 import ar from "../i18n/ar.json";
-import RegisterModal from "../components/RegisterModal";
 import { Link } from "react-router-dom";
+
+const RegisterModal = lazy(() => import("../components/RegisterModal"));
 
 const Hero = () => {
   const [lang, setLang] = useState(
@@ -38,7 +39,8 @@ const Hero = () => {
 
   useEffect(() => {
     const updateLang = () => {
-      setLang(localStorage.getItem("appLang") || "en");
+      const currentLang = localStorage.getItem("appLang") || "en";
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
     };
 
     window.addEventListener("storage", updateLang);
@@ -76,16 +78,18 @@ const Hero = () => {
   return (
     <section
       dir={isRtl ? "rtl" : "ltr"}
+      aria-label={isRtl ? "القسم الرئيسي" : "Hero Section"}
       className="relative w-full min-h-[100svh] flex items-center overflow-hidden bg-[#080908] text-white"
     >
       {/* ================= BACKGROUND VIDEO ================= */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
         <motion.video
           ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
+          preload="metadata"
           initial={{ scale: shouldReduceMotion ? 1 : 1.1 }}
           animate={{ scale: 1 }}
           transition={{
@@ -132,7 +136,7 @@ const Hero = () => {
       </div>
 
       {/* ================= ARCHITECTURAL DETAILS ================= */}
-      <div className="absolute inset-0 pointer-events-none z-[1]">
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-[1]">
         <div className="hidden sm:block absolute top-0 bottom-0 left-[8%] border-l border-white/[0.07]" />
         <div className="hidden sm:block absolute top-0 bottom-0 right-[8%] border-l border-white/[0.07]" />
         <div className="hidden sm:block absolute top-[15%] left-[8%] right-[8%] h-px bg-white/[0.06]" />
@@ -152,7 +156,7 @@ const Hero = () => {
           animate="visible"
           className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-7 md:mb-9"
         >
-          <span className="w-7 sm:w-10 md:w-16 h-px bg-[#C9A878]" />
+          <span aria-hidden="true" className="w-7 sm:w-10 md:w-16 h-px bg-[#C9A878]" />
 
           <span
             className={`text-[#D5BB94] text-[9px] sm:text-[10px] md:text-[11px] font-semibold uppercase ${
@@ -166,8 +170,8 @@ const Hero = () => {
         {/* Main heading */}
         <div className="overflow-hidden">
           <motion.h1
-            initial={{ opacity: 0, y: 65 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: shouldReduceMotion ? 0 : 65 }}
+            animate={{ y: 0 }}
             transition={{
               duration: 1.2,
               delay: 0.15,
@@ -200,7 +204,7 @@ const Hero = () => {
           }}
           className="flex items-start sm:items-center gap-3 sm:gap-4 mb-6 sm:mb-10"
         >
-          <div className="w-0.5 sm:w-1 h-9 sm:h-10 bg-[#C9A878] shrink-0 mt-0.5 sm:mt-0" />
+          <div aria-hidden="true" className="w-0.5 sm:w-1 h-9 sm:h-10 bg-[#C9A878] shrink-0 mt-0.5 sm:mt-0" />
 
           <p className="text-white/75 text-xs sm:text-sm font-light tracking-normal max-w-md leading-6 sm:leading-7">
             {isRtl
@@ -234,6 +238,7 @@ const Hero = () => {
 
             <ArrowUpRight
               size={17}
+              aria-hidden="true"
               className={`relative z-10 transition-transform duration-500 group-hover:-translate-y-1 ${
                 isRtl ? "rotate-180" : ""
               }`}
@@ -255,6 +260,7 @@ const Hero = () => {
 
             <MoveUpRight
               size={16}
+              aria-hidden="true"
               className={`transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 ${
                 isRtl ? "rotate-180" : ""
               }`}
@@ -264,55 +270,59 @@ const Hero = () => {
       </div>
 
       {/* ================= SIDE CONTACT BUTTONS ================= */}
-      <div
+      <aside
+        aria-label={isRtl ? "التواصل السريع" : "Quick Contact"}
         className={`hidden md:flex fixed top-1/2 -translate-y-1/2 z-40 flex-col gap-3 ${
           isRtl ? "left-7" : "right-7"
         }`}
       >
         <FloatingButton
-          icon={<Phone size={17} />}
+          icon={<Phone size={17} aria-hidden="true" />}
           label={t.callUs}
           href={`tel:+${contactInfo.phone}`}
         />
 
         <FloatingButton
-          icon={<MessageCircle size={19} />}
+          icon={<MessageCircle size={19} aria-hidden="true" />}
           label={t.whatsapp}
           href={`https://wa.me/${contactInfo.whatsapp}`}
           external
         />
 
         <FloatingButton
-          icon={<Mail size={17} />}
+          icon={<Mail size={17} aria-hidden="true" />}
           label={t.emailUs}
           href={`mailto:${contactInfo.email}`}
         />
 
         <FloatingButton
-          icon={<FileText size={17} />}
+          icon={<FileText size={17} aria-hidden="true" />}
           label={t.brochure}
           href={contactInfo.brochureUrl}
           external
         />
-      </div>
+      </aside>
 
       {/* ================= MOBILE CONTACT BAR ================= */}
-      <div className="md:hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3">
+      <div
+        aria-label={isRtl ? "التواصل السريع" : "Quick Contact"}
+        className="md:hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3"
+      >
         <MobileButton
-          icon={<Phone size={17} />}
+          icon={<Phone size={17} aria-hidden="true" />}
           href={`tel:+${contactInfo.phone}`}
           label={t.callUs || "Call"}
         />
 
         <MobileButton
-          icon={<MessageCircle size={18} />}
+          icon={<MessageCircle size={18} aria-hidden="true" />}
           href={`https://wa.me/${contactInfo.whatsapp}`}
           label={t.whatsapp || "WhatsApp"}
           external
         />
 
         <MobileButton
-          icon={<Mail size={17} />}
+          icon={<Mail size={17} aria-hidden="true" />}
           href={`mailto:${contactInfo.email}`}
           label={t.emailUs || "Email"}
         />
@@ -338,6 +348,7 @@ const Hero = () => {
         <button
           type="button"
           onClick={scrollDown}
+          aria-label={isRtl ? "اكتشف المزيد" : "Scroll to discover"}
           className="pointer-events-auto flex flex-col items-center gap-3 text-white/60 hover:text-[#D5B681] transition-colors cursor-pointer"
         >
           <span className="text-[8px] tracking-[0.3em] uppercase">
@@ -353,7 +364,7 @@ const Hero = () => {
               repeat: Infinity
             }}
           >
-            <ChevronDown size={19} strokeWidth={1} />
+            <ChevronDown size={19} strokeWidth={1} aria-hidden="true" />
           </motion.div>
         </button>
 
@@ -369,10 +380,14 @@ const Hero = () => {
       </motion.div>
 
       {/* ================= MODAL ================= */}
-      <RegisterModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
+      {isModalOpen && (
+        <Suspense fallback={null}>
+          <RegisterModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

@@ -16,8 +16,8 @@ const VisionaryTeam = () => {
     const interval = setInterval(updateLang, 500);
 
     return () => {
-      window.removeEventListener('storage', updateLang);
       clearInterval(interval);
+      window.removeEventListener('storage', updateLang);
     };
   }, []);
 
@@ -32,6 +32,7 @@ const VisionaryTeam = () => {
 
   return (
     <section
+      aria-labelledby="visionary-team-heading"
       className="relative py-24 md:py-36 bg-[#070707] text-white overflow-hidden border-t border-white/10"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
@@ -59,7 +60,10 @@ const VisionaryTeam = () => {
               {t.aboutTag}
             </span>
 
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white leading-tight uppercase mb-6">
+            <h2
+              id="visionary-team-heading"
+              className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white leading-tight uppercase mb-6"
+            >
               <span className="block">{firstPart}</span>
               {restPart && (
                 <span className="block text-amber-400 italic mt-1">
@@ -73,13 +77,16 @@ const VisionaryTeam = () => {
             </p>
 
             {/* القيم الجوهرية */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <ul role="list" className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {coreValues.map((val, i) => (
-                <div
+                <li
                   key={i}
                   className="bg-[#0d0d0d] border border-white/10 hover:border-amber-500/40 p-4 rounded-sm transition-colors duration-300 group cursor-default"
                 >
-                  <div className="h-[1.5px] w-8 bg-amber-500/60 group-hover:w-14 group-hover:bg-amber-400 transition-all duration-300 mb-3" />
+                  <div
+                    aria-hidden="true"
+                    className="h-[1.5px] w-8 bg-amber-500/60 group-hover:w-14 group-hover:bg-amber-400 transition-all duration-300 mb-3"
+                  />
                   <p
                     className={`text-[10px] text-gray-200 group-hover:text-white font-bold uppercase transition-colors ${
                       isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
@@ -87,9 +94,9 @@ const VisionaryTeam = () => {
                   >
                     {val}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </motion.div>
 
           {/* الجانب الثاني: كارت المستشارين وفريق العمل */}
@@ -119,6 +126,8 @@ const VisionaryTeam = () => {
                   >
                     <img
                       src={`https://i.pravatar.cc/150?u=${num + 10}`}
+                      loading="lazy"
+                      decoding="async"
                       alt={isRtl ? `عضو فريق ${num}` : `Team Member ${num}`}
                       className="w-full h-full object-cover transition-transform duration-300"
                     />
@@ -127,6 +136,7 @@ const VisionaryTeam = () => {
 
                 <div
                   dir="ltr"
+                  aria-label={isRtl ? 'أكثر من 25 خبيراً' : 'More than 25 experts'}
                   className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-[#0d0d0d] bg-amber-500 flex items-center justify-center text-black font-black text-xs shadow-lg"
                 >
                   +25

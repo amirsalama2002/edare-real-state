@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
 
 const FuturisticServerSection = () => {
   const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const spotlightRef = useRef(null);
 
   useEffect(() => {
     const updateLang = () => {
@@ -14,11 +14,13 @@ const FuturisticServerSection = () => {
     };
 
     const handleMouseMove = (e) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
+      if (spotlightRef.current) {
+        spotlightRef.current.style.background = `radial-gradient(600px at ${e.clientX}px ${e.clientY}px, rgba(245, 158, 11, 0.1), transparent 80%)`;
+      }
     };
 
     window.addEventListener('storage', updateLang);
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     const interval = setInterval(updateLang, 500);
 
     return () => {
@@ -43,15 +45,18 @@ const FuturisticServerSection = () => {
 
   return (
     <section
+      aria-labelledby="futuristic-server-heading"
       className="relative min-h-screen bg-[#070707] text-white py-24 md:py-36 flex items-center justify-center overflow-hidden border-t border-white/10"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* Subtle Interactive Gold Spotlight */}
       <div
+        ref={spotlightRef}
         aria-hidden="true"
         className="pointer-events-none hidden md:block absolute inset-0 z-0 opacity-40 transition-opacity duration-500"
         style={{
-          background: `radial-gradient(600px at ${mousePos.x}px ${mousePos.y}px, rgba(245, 158, 11, 0.1), transparent 80%)`,
+          background:
+            'radial-gradient(600px at 0px 0px, rgba(245, 158, 11, 0.1), transparent 80%)',
         }}
       />
 
@@ -81,6 +86,7 @@ const FuturisticServerSection = () => {
           </motion.div>
 
           <motion.h2
+            id="futuristic-server-heading"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
@@ -102,9 +108,9 @@ const FuturisticServerSection = () => {
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {pillars.map((item, idx) => (
-            <motion.div
+            <motion.li
               key={item.num}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -116,7 +122,10 @@ const FuturisticServerSection = () => {
               }`}
             >
               <div className="relative z-10">
-                <div className="w-12 h-12 mb-6 rounded-sm border border-amber-500/35 bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-black transition-colors duration-300">
+                <div
+                  aria-hidden="true"
+                  className="w-12 h-12 mb-6 rounded-sm border border-amber-500/35 bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-black transition-colors duration-300"
+                >
                   <span className="font-mono text-base font-bold">{item.num}</span>
                 </div>
 
@@ -129,13 +138,17 @@ const FuturisticServerSection = () => {
                 </p>
               </div>
 
-              <div className="w-10 h-[1.5px] bg-amber-500/50 mt-8 group-hover:w-20 group-hover:bg-amber-400 transition-all duration-300" />
-            </motion.div>
+              <div
+                aria-hidden="true"
+                className="w-10 h-[1.5px] bg-amber-500/50 mt-8 group-hover:w-20 group-hover:bg-amber-400 transition-all duration-300"
+              />
+            </motion.li>
           ))}
-        </div>
+        </ol>
 
         {/* Bottom Highlights Strip */}
-        <motion.div
+        <motion.ul
+          role="list"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
@@ -143,16 +156,16 @@ const FuturisticServerSection = () => {
           className="mt-14 bg-[#0d0d0d] border border-white/10 rounded-sm py-4 px-6 md:px-10 flex flex-wrap justify-center items-center gap-6 md:gap-12"
         >
           {highlights.map((label) => (
-            <span
+            <li
               key={label}
               className={`text-[10px] font-bold text-gray-300 hover:text-amber-400 transition-colors uppercase ${
                 isRtl ? 'tracking-[0.1em]' : 'tracking-[0.24em]'
               }`}
             >
               {label}
-            </span>
+            </li>
           ))}
-        </motion.div>
+        </motion.ul>
       </div>
     </section>
   );

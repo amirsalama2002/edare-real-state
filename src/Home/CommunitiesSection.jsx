@@ -10,25 +10,29 @@ const communities = [
     id: 1,
     nameKey: 'Marassi',
     locationKey: 'NorthCoast',
-    image: 'https://images.pexels.com/photos/1838640/pexels-photo-1838640.jpeg?auto=compress&cs=tinysrgb&w=1260',
+    image: '/imgse/edara14.avif',
+    imageSmall: '/imgse/edara14.avif',
   },
   {
     id: 2,
     nameKey: 'Mivida',
     locationKey: 'NewCairo',
-    image: 'https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1260',
+    image: '/imgse/edara15.avif',
+    imageSmall: '/imgse/edara15.avif',
   },
   {
     id: 3,
     nameKey: 'UptownCairo',
     locationKey: 'Mokattam',
-    image: 'https://images.pexels.com/photos/280222/pexels-photo-280222.jpeg?auto=compress&cs=tinysrgb&w=1260',
+    image: '/imgse/edara16.avif',
+    imageSmall: '/imgse/edara16.avif',
   },
   {
     id: 4,
     nameKey: 'Soul',
     locationKey: 'NorthCoast',
-    image: 'https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg?auto=compress&cs=tinysrgb&w=1260',
+    image: '../imgse/edara17.avif',
+    imageSmall: '../imgse/edara17.avif',
   },
 ];
 
@@ -36,7 +40,10 @@ const CommunitiesSection = () => {
   const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
 
   useEffect(() => {
-    const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
+    const handleStorageChange = () => {
+      const currentLang = localStorage.getItem('appLang') || 'en';
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
+    };
     window.addEventListener('storage', handleStorageChange);
     const interval = setInterval(handleStorageChange, 500);
     return () => {
@@ -50,6 +57,7 @@ const CommunitiesSection = () => {
 
   return (
     <section
+      aria-label={t.exploreTitle || 'Communities'}
       className="bg-[#0a0a0a] text-white py-24 md:py-28 px-6 md:px-16"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
@@ -89,61 +97,83 @@ const CommunitiesSection = () => {
 
         {/* Clean Symmetrical 2x2 Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {communities.map((item, idx) => (
-            <motion.article
-              key={item.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.08 }}
-              className="group relative overflow-hidden rounded-sm h-[360px] md:h-[420px] border border-white/10 hover:border-amber-500/45 transition-colors duration-500 bg-neutral-950"
-            >
-              <Link to="/communities" className="block w-full h-full relative">
-                {/* Image */}
-                <img
-                  src={item.image}
-                  alt={t[item.nameKey]}
-                  className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                />
+          {communities.map((item, idx) => {
+            const communityName = t[item.nameKey] || item.nameKey;
+            const communityLocation = t[item.locationKey] || item.locationKey;
 
-                {/* Top Location Pill */}
-                <div
-                  className={`absolute top-4 ${
-                    isRtl ? 'right-4' : 'left-4'
-                  } z-20 bg-black/75 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-sm`}
+            return (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: idx * 0.08 }}
+                className="group relative overflow-hidden rounded-sm h-[360px] md:h-[420px] border border-white/10 hover:border-amber-500/45 transition-colors duration-500 bg-neutral-950"
+              >
+                <Link
+                  to="/communities"
+                  aria-label={`${communityName} - ${communityLocation}`}
+                  className="block w-full h-full relative"
                 >
-                  <span
-                    className={`text-[10px] font-bold uppercase text-amber-400 block ${
-                      isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
-                    }`}
+                  {/* Image */}
+                  <img
+                    src={item.image}
+                    srcSet={`${item.imageSmall} 800w, ${item.image} 1260w`}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    alt={`${communityName} - ${communityLocation}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                  />
+
+                  {/* Top Location Pill */}
+                  <div
+                    className={`absolute top-4 ${
+                      isRtl ? 'right-4' : 'left-4'
+                    } z-20 bg-black/75 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-sm`}
                   >
-                    {t[item.locationKey]}
-                  </span>
-                </div>
-
-                {/* Strong Dark Overlay for Crisp Readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/15 z-10" />
-
-                {/* Bottom Content */}
-                <div
-                  className={`absolute inset-x-0 bottom-0 p-6 md:p-8 z-20 ${
-                    isRtl ? 'text-right' : 'text-left'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <h3 className="text-2xl md:text-3xl font-serif text-white drop-shadow">
-                      {t[item.nameKey]}
-                    </h3>
-                    <span className="w-10 h-10 rounded-full border border-white/20 bg-black/50 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-black group-hover:border-amber-500 transition-all duration-300 shrink-0">
-                      <ArrowUpRight size={18} />
+                    <span
+                      className={`text-[10px] font-bold uppercase text-amber-400 block ${
+                        isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
+                      }`}
+                    >
+                      {communityLocation}
                     </span>
                   </div>
 
-                  <div className="w-12 h-[1.5px] bg-amber-500/60 mt-4 group-hover:w-24 transition-all duration-500" />
-                </div>
-              </Link>
-            </motion.article>
-          ))}
+                  {/* Strong Dark Overlay for Crisp Readability */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/15 z-10"
+                  />
+
+                  {/* Bottom Content */}
+                  <div
+                    className={`absolute inset-x-0 bottom-0 p-6 md:p-8 z-20 ${
+                      isRtl ? 'text-right' : 'text-left'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <h3 className="text-2xl md:text-3xl font-serif text-white drop-shadow">
+                        {communityName}
+                      </h3>
+                      <span
+                        aria-hidden="true"
+                        className="w-10 h-10 rounded-full border border-white/20 bg-black/50 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-black group-hover:border-amber-500 transition-all duration-300 shrink-0"
+                      >
+                        <ArrowUpRight size={18} />
+                      </span>
+                    </div>
+
+                    <div
+                      aria-hidden="true"
+                      className="w-12 h-[1.5px] bg-amber-500/60 mt-4 group-hover:w-24 transition-all duration-500"
+                    />
+                  </div>
+                </Link>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

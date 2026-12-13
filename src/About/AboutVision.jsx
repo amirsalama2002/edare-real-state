@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 const AboutVision = ({ t, isRtl }) => {
   return (
     <section
+      aria-labelledby="about-vision-heading"
       dir={isRtl ? 'rtl' : 'ltr'}
       className="relative py-24 md:py-36 bg-[#070707] text-white overflow-hidden border-t border-white/10"
     >
@@ -35,12 +36,22 @@ const AboutVision = ({ t, isRtl }) => {
               className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/10 bg-neutral-950 shadow-2xl"
             >
               <img
-                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200"
+                src="../../public/imgse/edara20.jpg"
+                // srcSet="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=600 600w, https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200 1200w"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                loading="lazy"
+                decoding="async"
                 alt={isRtl ? 'القيادة التنفيذية لإدارة العقارات' : 'EDARA Leadership'}
                 className="w-full h-full object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 pointer-events-none" />
-              <div className="absolute inset-3 border border-amber-500/25 pointer-events-none rounded-sm" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-3 border border-amber-500/25 pointer-events-none rounded-sm"
+              />
             </motion.div>
 
             {/* بطاقة الاسم */}
@@ -82,7 +93,10 @@ const AboutVision = ({ t, isRtl }) => {
                 {isRtl ? 'كلمة القيادة' : 'LEADERSHIP NOTE'}
               </span>
 
-              <h2 className="text-3xl sm:text-4xl md:text-6xl font-serif leading-tight mb-7 text-white">
+              <h2
+                id="about-vision-heading"
+                className="text-3xl sm:text-4xl md:text-6xl font-serif leading-tight mb-7 text-white"
+              >
                 {isRtl
                   ? 'نحن لا نبني عقارات، بل نصيغ مستقبلاً يليق بإرث عجمان.'
                   : "We don't build properties; we craft a legacy for Ajman's future."}
@@ -113,7 +127,10 @@ const AboutVision = ({ t, isRtl }) => {
                 transition={{ delay: 0.2, duration: 0.6 }}
                 className="mt-10 pt-7 border-t border-white/10 flex items-center gap-5"
               >
-                <div className="h-14 w-14 rounded-full border border-amber-500/35 bg-amber-500/10 flex items-center justify-center italic font-serif text-xl text-amber-400 shrink-0">
+                <div
+                  aria-hidden="true"
+                  className="h-14 w-14 rounded-full border border-amber-500/35 bg-amber-500/10 flex items-center justify-center italic font-serif text-xl text-amber-400 shrink-0"
+                >
                   M.A
                 </div>
                 <div>
@@ -124,7 +141,10 @@ const AboutVision = ({ t, isRtl }) => {
                   >
                     {isRtl ? 'توقيع معتمد' : 'Authorized Signature'}
                   </p>
-                  <div className="h-[1px] w-28 bg-gradient-to-r from-amber-500/60 to-transparent mt-2" />
+                  <div
+                    aria-hidden="true"
+                    className="h-[1px] w-28 bg-gradient-to-r from-amber-500/60 to-transparent mt-2"
+                  />
                 </div>
               </motion.div>
             </motion.div>

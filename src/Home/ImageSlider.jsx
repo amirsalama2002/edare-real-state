@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import en from '../i18n/en.json';
@@ -7,30 +7,34 @@ import ar from '../i18n/ar.json';
 const sliderData = [
   { id: 1, image: '/imgse/edara1.avif', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
   { id: 2, image: '/imgse/edara2.avif', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
-  { id: 3, image: '/imgse/edara3.jpg', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
-  { id: 4, image: '/imgse/edara4.jpeg', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
-  { id: 5, image: '/imgse/edara5.jpeg', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
-  { id: 6, image: '/imgse/edara6.jpeg', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
-  { id: 7, image: '/imgse/edara7.jpeg', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
+  { id: 3, image: '/imgse/edara3.avif', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
+  { id: 4, image: '/imgse/edara4.avif', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
+  { id: 5, image: '/imgse/edara5.avif', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
+  { id: 6, image: '/imgse/edara6.avif', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
+  { id: 7, image: '/imgse/edara7.avif', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
 ];
 
 function ImageSlider() {
   const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredDataIndex, setHoveredDataIndex] = useState(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+  );
 
   useEffect(() => {
     const handleStorageChange = () => {
-      setLang(localStorage.getItem('appLang') || 'en');
+      const currentLang = localStorage.getItem('appLang') || 'en';
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
     };
     window.addEventListener('storage', handleStorageChange);
 
     const checkViewport = () => {
-      setIsMobile(window.innerWidth < 1024);
+      const mobile = window.innerWidth < 1024;
+      setIsMobile((prev) => (prev !== mobile ? mobile : prev));
     };
     checkViewport();
-    window.addEventListener('resize', checkViewport);
+    window.addEventListener('resize', checkViewport, { passive: true });
 
     const interval = setInterval(handleStorageChange, 500);
     return () => {
@@ -43,15 +47,15 @@ function ImageSlider() {
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     setHoveredDataIndex(null);
     setActiveIndex((prev) => (prev + 1) % sliderData.length);
-  };
+  }, []);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     setHoveredDataIndex(null);
     setActiveIndex((prev) => (prev - 1 + sliderData.length) % sliderData.length);
-  };
+  }, []);
 
   // إيقاف المؤقت التلقائي مؤقتاً أثناء الوقوف بالماوس على صورة
   useEffect(() => {
@@ -61,6 +65,13 @@ function ImageSlider() {
     }, 5500);
     return () => clearInterval(timer);
   }, [hoveredDataIndex, isMobile]);
+
+  const getAltText = (item) => {
+    const title = t[item.titleKey] || 'Luxury Property';
+    const project = t[item.projectKey] ? ` - ${t[item.projectKey]}` : '';
+    const type = t[item.typeKey] ? ` (${t[item.typeKey]})` : '';
+    return `${title}${project}${type}`;
+  };
 
   // البطاقة الموسّعة: لو واقف على صورة بتكبر هي، ولو مش واقف بتكون الصورة الأساسية (activeIndex)
   const featuredDataIndex = hoveredDataIndex !== null ? hoveredDataIndex : activeIndex;
@@ -79,6 +90,7 @@ function ImageSlider() {
 
   return (
     <section
+      aria-label={t.launches || 'Property Launches'}
       className="bg-[#070707] text-white py-24 md:py-28 overflow-hidden border-t border-white/10"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
@@ -104,7 +116,7 @@ function ImageSlider() {
           {t.launches}
         </motion.h2>
 
-        <div className="w-16 h-[1px] bg-amber-500/50 mx-auto" />
+        <div aria-hidden="true" className="w-16 h-[1px] bg-amber-500/50 mx-auto" />
       </div>
 
       {/* Gallery Area */}
@@ -121,11 +133,14 @@ function ImageSlider() {
             >
               <img
                 src={currentMobileItem.image}
-                alt={t[currentMobileItem.titleKey] || 'Property'}
+                alt={getAltText(currentMobileItem)}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-full object-cover"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15" />
 
               {/* شارة نوع العقار */}
               <div
@@ -170,7 +185,7 @@ function ImageSlider() {
                   {t[currentMobileItem.titleKey] || 'Luxury Property'}
                 </h3>
 
-                <div className="w-12 h-[1.5px] bg-amber-500/80" />
+                <div aria-hidden="true" className="w-12 h-[1.5px] bg-amber-500/80" />
               </div>
             </motion.article>
           </div>
@@ -198,7 +213,10 @@ function ImageSlider() {
               >
                 <img
                   src={item.image}
-                  alt={t[item.titleKey] || 'Property'}
+                  alt={getAltText(item)}
+                  loading={item.isFeatured ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchPriority={item.isFeatured ? 'high' : 'auto'}
                   className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
                     item.isFeatured ? 'scale-100' : 'scale-105 brightness-95 contrast-105'
                   }`}
@@ -206,6 +224,7 @@ function ImageSlider() {
 
                 {/* تدرج خفيف يحافظ على وضوح الصورة ويبرز النصوص */}
                 <div
+                  aria-hidden="true"
                   className={`absolute inset-0 transition-opacity duration-500 ${
                     item.isFeatured
                       ? 'bg-gradient-to-t from-black/85 via-black/25 to-transparent'
@@ -247,7 +266,7 @@ function ImageSlider() {
                         {t[item.titleKey] || 'Luxury Property'}
                       </h3>
 
-                      <div className="w-16 h-[1.5px] bg-amber-500/80" />
+                      <div aria-hidden="true" className="w-16 h-[1.5px] bg-amber-500/80" />
                     </div>
                   </>
                 )}
@@ -282,7 +301,7 @@ function ImageSlider() {
               aria-label="Previous slide"
               className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:border-amber-500/60 hover:bg-amber-500/10 text-white flex items-center justify-center transition-all cursor-pointer"
             >
-              <ChevronLeft size={18} />
+              <ChevronLeft size={18} aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -290,7 +309,7 @@ function ImageSlider() {
               aria-label="Next slide"
               className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:border-amber-500/60 hover:bg-amber-500/10 text-white flex items-center justify-center transition-all cursor-pointer"
             >
-              <ChevronRight size={18} />
+              <ChevronRight size={18} aria-hidden="true" />
             </button>
           </div>
         </div>

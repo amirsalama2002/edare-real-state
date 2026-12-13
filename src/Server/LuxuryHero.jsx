@@ -1,17 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
-import RegisterModal from '../components/RegisterModal';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+
+const RegisterModal = lazy(() => import('../components/RegisterModal'));
 
 const LuxuryHero = () => {
   const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
+    const handleStorageChange = () => {
+      const currentLang = localStorage.getItem('appLang') || 'en';
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
+    };
     window.addEventListener('storage', handleStorageChange);
     const interval = setInterval(handleStorageChange, 500);
     return () => {
@@ -31,6 +35,7 @@ const LuxuryHero = () => {
 
   return (
     <section
+      aria-label={t.heroTitleLine1 || 'Luxury Real Estate'}
       className="relative min-h-screen w-full bg-[#070707] text-white overflow-hidden flex items-center pt-24 pb-16 border-b border-white/10"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
@@ -62,7 +67,7 @@ const LuxuryHero = () => {
               transition={{ duration: 0.65, delay: 0.1 }}
               className="inline-flex items-center gap-3 bg-[#0d0d0d] border border-amber-500/35 px-4 py-2 rounded-sm mb-6"
             >
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
+              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-amber-400" />
               <span
                 className={`text-amber-400 font-bold text-[10px] uppercase ${
                   isRtl ? 'tracking-[0.12em]' : 'tracking-[0.28em]'
@@ -109,6 +114,7 @@ const LuxuryHero = () => {
                 <span>{t.discoverBtn}</span>
                 <ArrowUpRight
                   size={15}
+                  aria-hidden="true"
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </Link>
@@ -126,9 +132,9 @@ const LuxuryHero = () => {
           </div>
 
           {/* Side Pillars Column */}
-          <div className="lg:col-span-4 flex flex-col gap-5">
+          <ol className="lg:col-span-4 flex flex-col gap-5">
             {highlights.map((item, idx) => (
-              <motion.div
+              <motion.li
                 key={item.num}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -149,17 +155,27 @@ const LuxuryHero = () => {
                     {item.label}
                   </span>
                 </div>
-                <span className="w-8 h-[1.5px] bg-amber-500/50 group-hover:w-12 group-hover:bg-amber-400 transition-all duration-300 shrink-0" />
-              </motion.div>
+                <span
+                  aria-hidden="true"
+                  className="w-8 h-[1.5px] bg-amber-500/50 group-hover:w-12 group-hover:bg-amber-400 transition-all duration-300 shrink-0"
+                />
+              </motion.li>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
 
       {/* Bottom Gold Accent */}
-      <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-amber-500/70 via-amber-500/20 to-transparent pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-amber-500/70 via-amber-500/20 to-transparent pointer-events-none"
+      />
 
-      <RegisterModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      {isModalOpen && (
+        <Suspense fallback={null}>
+          <RegisterModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+        </Suspense>
+      )}
     </section>
   );
 };

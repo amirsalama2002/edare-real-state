@@ -4,7 +4,6 @@ import ar from "../i18n/ar.json";
 import AboutMain from "../About/AboutMain";
 import AboutStats from "../About/AboutStats";
 import AboutAjman from '../About/AboutAjman';
-import AboutLifestyle from '../About/AboutLifestyle';
 import AboutVision from '../About/AboutVision';
 
 export default function About() {
@@ -30,7 +29,6 @@ export default function About() {
       <AboutMain t={t} isRtl={isRtl} />
       <AboutStats t={t} isRtl={isRtl} />
       <AboutAjman t={t} isRtl={isRtl} />
-      {/* <AboutLifestyle t={t} isRtl={isRtl} /> */}
       <AboutVision t={t} isRtl={isRtl} />
     </div>
   );

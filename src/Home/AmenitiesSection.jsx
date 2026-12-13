@@ -5,17 +5,20 @@ import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
 
 const amenitiesData = [
-  { id: 1, icon: <Waves size={26} />, titleKey: 'amenity1Title', descKey: 'amenity1Desc' },
-  { id: 2, icon: <Palmtree size={26} />, titleKey: 'amenity2Title', descKey: 'amenity2Desc' },
-  { id: 3, icon: <ShieldCheck size={26} />, titleKey: 'amenity3Title', descKey: 'amenity3Desc' },
-  { id: 4, icon: <Coffee size={26} />, titleKey: 'amenity4Title', descKey: 'amenity4Desc' },
+  { id: 1, icon: <Waves size={26} aria-hidden="true" />, titleKey: 'amenity1Title', descKey: 'amenity1Desc' },
+  { id: 2, icon: <Palmtree size={26} aria-hidden="true" />, titleKey: 'amenity2Title', descKey: 'amenity2Desc' },
+  { id: 3, icon: <ShieldCheck size={26} aria-hidden="true" />, titleKey: 'amenity3Title', descKey: 'amenity3Desc' },
+  { id: 4, icon: <Coffee size={26} aria-hidden="true" />, titleKey: 'amenity4Title', descKey: 'amenity4Desc' },
 ];
 
 const AmenitiesSection = () => {
   const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
 
   useEffect(() => {
-    const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
+    const handleStorageChange = () => {
+      const currentLang = localStorage.getItem('appLang') || 'en';
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
+    };
     window.addEventListener('storage', handleStorageChange);
     const interval = setInterval(handleStorageChange, 500);
     return () => {
@@ -29,6 +32,7 @@ const AmenitiesSection = () => {
 
   return (
     <section
+      aria-labelledby="amenities-section-heading"
       className="relative bg-[#070707] text-white py-24 md:py-32 overflow-hidden border-t border-white/10"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
@@ -54,6 +58,7 @@ const AmenitiesSection = () => {
             </motion.p>
 
             <motion.h2
+              id="amenities-section-heading"
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -76,9 +81,9 @@ const AmenitiesSection = () => {
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        <ul role="list" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {amenitiesData.map((item, idx) => (
-            <motion.div
+            <motion.li
               key={item.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -90,7 +95,10 @@ const AmenitiesSection = () => {
               }`}
             >
               <div>
-                <div className="w-12 h-12 rounded-sm border border-amber-500/35 bg-amber-500/10 text-amber-400 flex items-center justify-center mb-7 group-hover:bg-amber-500 group-hover:text-black transition-colors duration-300">
+                <div
+                  aria-hidden="true"
+                  className="w-12 h-12 rounded-sm border border-amber-500/35 bg-amber-500/10 text-amber-400 flex items-center justify-center mb-7 group-hover:bg-amber-500 group-hover:text-black transition-colors duration-300"
+                >
                   {item.icon}
                 </div>
 
@@ -103,10 +111,13 @@ const AmenitiesSection = () => {
                 </p>
               </div>
 
-              <div className="w-8 h-[1.5px] bg-amber-500/50 mt-7 group-hover:w-16 group-hover:bg-amber-400 transition-all duration-300" />
-            </motion.div>
+              <div
+                aria-hidden="true"
+                className="w-8 h-[1.5px] bg-amber-500/50 mt-7 group-hover:w-16 group-hover:bg-amber-400 transition-all duration-300"
+              />
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

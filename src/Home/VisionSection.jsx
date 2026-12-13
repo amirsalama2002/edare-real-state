@@ -15,7 +15,10 @@ const VisionSection = () => {
   const y = useTransform(scrollYProgress, [0, 1], [-35, 35]);
 
   useEffect(() => {
-    const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
+    const handleStorageChange = () => {
+      const currentLang = localStorage.getItem('appLang') || 'en';
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
+    };
     window.addEventListener('storage', handleStorageChange);
     const interval = setInterval(handleStorageChange, 500);
     return () => {
@@ -27,9 +30,14 @@ const VisionSection = () => {
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
+  const visionAlt = isRtl
+    ? 'عمارة فاخرة في عجمان - إدارة العقارية'
+    : 'Luxury Architecture in Ajman - Edara Real Estate';
+
   return (
     <section
       ref={sectionRef}
+      aria-label={t.visionTitle || 'Vision'}
       className="relative bg-[#050505] text-white py-28 md:py-36 overflow-hidden border-t border-white/10"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
@@ -40,11 +48,16 @@ const VisionSection = () => {
             <div className="relative h-[460px] md:h-[620px] overflow-hidden rounded-sm border border-white/10 bg-neutral-950 shadow-2xl">
               <motion.img
                 style={{ y }}
-                src="/imgse/edara8.jpeg"
-                className="w-full h-full object-cover scale-110"
-                alt="Luxury Architecture in Ajman"
+                src="/imgse/edara8.avif"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover scale-110 will-change-transform"
+                alt={visionAlt}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none"
+              />
             </div>
 
             {/* المربع العائم */}
@@ -97,7 +110,7 @@ const VisionSection = () => {
 
               {/* زر الانتقال لصفحة من نحن */}
               <div className="mt-10 flex items-center gap-5">
-                <span className="h-[1px] w-12 bg-amber-500/60" />
+                <span aria-hidden="true" className="h-[1px] w-12 bg-amber-500/60" />
                 <Link
                   to="/about-edara"
                   className={`text-amber-400 hover:text-white text-[10px] font-bold uppercase transition-colors cursor-pointer ${

@@ -1,27 +1,46 @@
-import React, { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import React, { useEffect, useRef, useState, memo } from 'react';
+import { motion, useMotionValue, useSpring, useInView } from 'framer-motion';
 
-const Counter = ({ value }) => {
+const Counter = memo(({ value }) => {
   const num = parseInt(value.replace(/\D/g, ''), 10) || 0;
   const suffix = value.replace(/[0-9]/g, '');
+  const ref = useRef(null);
+  const numberRef = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 'some' });
+  const [settled, setSettled] = useState(false);
+
   const motionValue = useMotionValue(0);
   const springValue = useSpring(motionValue, { damping: 30, stiffness: 100 });
-  const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
+    if (!isInView) return;
     motionValue.set(num);
-    return springValue.on('change', (latest) => {
-      setDisplayValue(Math.floor(latest));
+
+    const unsubscribeChange = springValue.on('change', (latest) => {
+      if (numberRef.current) {
+        numberRef.current.textContent = String(Math.floor(latest));
+      }
     });
-  }, [num, motionValue, springValue]);
+
+    const unsubscribeFinish = springValue.on('animationComplete', () => {
+      setSettled(true);
+    });
+
+    return () => {
+      unsubscribeChange();
+      unsubscribeFinish();
+    };
+  }, [isInView, num, motionValue, springValue]);
 
   return (
-    <span dir="ltr" className="inline-block">
-      {displayValue}
+    <span ref={ref} dir="ltr" className="inline-block">
+      <span ref={numberRef}>{settled ? num : 0}</span>
       {suffix}
     </span>
   );
-};
+});
+
+Counter.displayName = 'Counter';
 
 const AboutStats = ({ t, isRtl }) => {
   const stats = [
@@ -33,6 +52,7 @@ const AboutStats = ({ t, isRtl }) => {
 
   return (
     <section
+      aria-labelledby="about-stats-heading"
       dir={isRtl ? 'rtl' : 'ltr'}
       className="py-20 md:py-28 lg:py-32 bg-[#070707] text-white relative overflow-hidden border-y border-white/10"
     >
@@ -68,7 +88,7 @@ const AboutStats = ({ t, isRtl }) => {
             }`}
           >
             <div className="flex items-center justify-center lg:justify-start gap-3.5">
-              <span className="h-[1.5px] w-10 bg-amber-500/60" />
+              <span aria-hidden="true" className="h-[1.5px] w-10 bg-amber-500/60" />
               <span
                 className={`text-amber-400 text-[10px] font-bold uppercase ${
                   isRtl ? 'tracking-[0.14em]' : 'tracking-[0.35em]'
@@ -79,6 +99,7 @@ const AboutStats = ({ t, isRtl }) => {
             </div>
 
             <h2
+              id="about-stats-heading"
               className={`text-white text-3xl sm:text-4xl md:text-5xl font-serif leading-tight font-light ${
                 isRtl ? 'leading-[1.35]' : ''
               }`}
@@ -91,7 +112,7 @@ const AboutStats = ({ t, isRtl }) => {
           </motion.div>
 
           {/* الجانب العدّاد: الأرقام */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-y-10 gap-x-8 md:gap-x-12">
+          <dl className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-y-10 gap-x-8 md:gap-x-12">
             {stats.map((stat, index) => (
               <motion.div
                 key={index}
@@ -103,19 +124,20 @@ const AboutStats = ({ t, isRtl }) => {
                   isRtl ? 'text-center sm:text-right' : 'text-center sm:text-left'
                 } group cursor-default bg-[#0d0d0d]/70 border border-white/10 hover:border-amber-500/40 p-7 rounded-sm transition-colors duration-300`}
               >
-                <div className="text-white text-4xl sm:text-5xl md:text-6xl font-serif mb-3 group-hover:text-amber-400 transition-colors duration-300">
+                <dd className="text-white text-4xl sm:text-5xl md:text-6xl font-serif mb-3 group-hover:text-amber-400 transition-colors duration-300">
                   <Counter value={stat.number} />
-                </div>
+                </dd>
 
-                <p
+                <dt
                   className={`text-gray-300 text-[10px] md:text-xs uppercase font-bold group-hover:text-white transition-colors duration-300 ${
                     isRtl ? 'tracking-[0.1em]' : 'tracking-[0.25em]'
                   }`}
                 >
                   {stat.label}
-                </p>
+                </dt>
 
                 <div
+                  aria-hidden="true"
                   className={`relative mt-5 h-[1.5px] w-10 bg-amber-500/50 overflow-hidden ${
                     isRtl ? 'mx-auto sm:mx-0' : 'mx-auto sm:mx-0'
                   } group-hover:w-20 transition-all duration-300`}
@@ -124,7 +146,7 @@ const AboutStats = ({ t, isRtl }) => {
                 </div>
               </motion.div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
 

@@ -7,8 +7,17 @@ const AboutAjman = ({ t, isRtl }) => {
     { title: t?.ajmanPoint2, desc: t?.ajmanPoint2Desc },
   ];
 
+  const mainImageAlt = isRtl
+    ? 'أفق عجمان الحديث - إدارة العقارية'
+    : 'Ajman Modern Horizon - Edara Real Estate';
+
+  const detailImageAlt = isRtl
+    ? 'تفاصيل معمارية فاخرة في عجمان'
+    : 'Luxury Architectural Detail in Ajman';
+
   return (
     <section
+      aria-labelledby="about-ajman-heading"
       dir={isRtl ? 'rtl' : 'ltr'}
       className="py-24 md:py-32 bg-[#070707] text-white overflow-hidden relative border-t border-white/10"
     >
@@ -35,10 +44,15 @@ const AboutAjman = ({ t, isRtl }) => {
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                 className="relative w-full h-full rounded-sm overflow-hidden border border-white/10 bg-neutral-950 shadow-2xl"
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25 z-10 pointer-events-none" />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25 z-10 pointer-events-none"
+                />
                 <img
-                  src="/imgse/edara11.jpg"
-                  alt={isRtl ? 'أفق عجمان الحديث' : 'Ajman Modern Horizon'}
+                  src="/imgse/edara11.avif"
+                  loading="lazy"
+                  decoding="async"
+                  alt={mainImageAlt}
                   className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                 />
               </motion.div>
@@ -54,9 +68,11 @@ const AboutAjman = ({ t, isRtl }) => {
                 } w-48 md:w-56 h-56 md:h-64 border-4 border-[#070707] ring-1 ring-amber-500/35 shadow-2xl overflow-hidden z-20 rounded-sm bg-neutral-900`}
               >
                 <img
-                  src="/imgse/edara10.jpg"
+                  src="/imgse/edara10.avif"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                  alt={isRtl ? 'تفاصيل معمارية فاخرة' : 'Luxury Architectural Detail'}
+                  alt={detailImageAlt}
                 />
               </motion.div>
 
@@ -89,7 +105,7 @@ const AboutAjman = ({ t, isRtl }) => {
               transition={{ duration: 0.7 }}
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="h-[1.5px] w-10 bg-amber-500/70" />
+                <span aria-hidden="true" className="h-[1.5px] w-10 bg-amber-500/70" />
                 <span
                   className={`text-amber-400 text-[10px] font-bold uppercase ${
                     isRtl ? 'tracking-[0.14em]' : 'tracking-[0.35em]'
@@ -99,7 +115,10 @@ const AboutAjman = ({ t, isRtl }) => {
                 </span>
               </div>
 
-              <h2 className="text-white text-3xl sm:text-4xl md:text-6xl font-serif leading-tight mb-5">
+              <h2
+                id="about-ajman-heading"
+                className="text-white text-3xl sm:text-4xl md:text-6xl font-serif leading-tight mb-5"
+              >
                 {t?.ajmanTitle}
               </h2>
 
@@ -109,9 +128,9 @@ const AboutAjman = ({ t, isRtl }) => {
             </motion.div>
 
             {/* نقاط القوة */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <ul role="list" className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {points.map((item, i) => (
-                <motion.div
+                <motion.li
                   key={i}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -125,9 +144,9 @@ const AboutAjman = ({ t, isRtl }) => {
                   <p className="text-gray-300 text-sm font-light leading-relaxed">
                     {item.desc}
                   </p>
-                </motion.div>
+                </motion.li>
               ))}
-            </div>
+            </ul>
 
             {/* إحداثيات المقر في عجمان */}
             <div className="pt-4 border-t border-white/10">

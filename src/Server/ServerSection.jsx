@@ -16,7 +16,10 @@ const ServerSection = () => {
   const y = useTransform(scrollYProgress, [0, 1], [-24, 24]);
 
   useEffect(() => {
-    const handleStorageChange = () => setLang(localStorage.getItem('appLang') || 'en');
+    const handleStorageChange = () => {
+      const currentLang = localStorage.getItem('appLang') || 'en';
+      setLang((prev) => (prev !== currentLang ? currentLang : prev));
+    };
     window.addEventListener('storage', handleStorageChange);
     const interval = setInterval(handleStorageChange, 500);
     return () => {
@@ -28,9 +31,25 @@ const ServerSection = () => {
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
+  const features = [
+    {
+      id: 'secure',
+      icon: <ShieldCheck size={22} aria-hidden="true" />,
+      title: t.secureTitle,
+      desc: t.secureDesc,
+    },
+    {
+      id: 'speed',
+      icon: <Zap size={22} aria-hidden="true" />,
+      title: t.speedTitle,
+      desc: t.speedDesc,
+    },
+  ];
+
   return (
     <section
       ref={sectionRef}
+      aria-labelledby="server-section-heading"
       className="relative bg-[#070707] text-white py-24 md:py-36 overflow-hidden border-t border-white/10"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
@@ -47,11 +66,18 @@ const ServerSection = () => {
             <div className="relative h-[440px] sm:h-[520px] md:h-[580px] overflow-hidden rounded-sm shadow-2xl bg-neutral-950 border border-white/10 hover:border-amber-500/40 transition-colors duration-500 group">
               <motion.img
                 style={{ y }}
-                src="https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=1260"
+                src="/imgse/edara18.avif"
+                // srcSet="https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=1260 1260w"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover scale-105 transition-transform duration-1000 ease-out group-hover:scale-110"
                 alt={isRtl ? 'إدارة عقارية ذكية وموثوقة في عجمان' : 'Smart Real Estate Management in Ajman'}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/15 pointer-events-none" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/15 pointer-events-none"
+              />
             </div>
 
             {/* المربع العائم الموحد بالهوية الذهبية والداكنة */}
@@ -65,7 +91,10 @@ const ServerSection = () => {
               } bg-[#0e0e0e] border border-amber-500/35 px-7 py-6 md:px-8 md:py-7 rounded-sm shadow-2xl z-20 max-w-md`}
             >
               <div className="flex items-center gap-3 mb-2">
-                <span className="w-2.5 h-2.5 bg-amber-400 rounded-full animate-pulse shrink-0" />
+                <span
+                  aria-hidden="true"
+                  className="w-2.5 h-2.5 bg-amber-400 rounded-full animate-pulse shrink-0"
+                />
                 <p
                   className={`text-amber-400 text-[10px] uppercase font-bold ${
                     isRtl ? 'tracking-[0.12em]' : 'tracking-[0.25em]'
@@ -96,51 +125,44 @@ const ServerSection = () => {
                 {t.serverTag}
               </span>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-8 leading-tight">
+              <h2
+                id="server-section-heading"
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-8 leading-tight"
+              >
                 {t.serverTitle}
               </h2>
 
-              <div className="space-y-6">
-                <div className="flex gap-5 items-start bg-[#0d0d0d] border border-white/10 hover:border-amber-500/40 p-6 rounded-sm transition-colors duration-300 group">
-                  <div className="w-11 h-11 rounded-sm border border-amber-500/35 bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-amber-500 group-hover:text-black transition-colors duration-300">
-                    <ShieldCheck size={22} />
-                  </div>
-                  <div>
-                    <h3
-                      className={`text-white text-sm uppercase font-bold mb-1.5 ${
-                        isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
-                      }`}
+              <ul role="list" className="space-y-6">
+                {features.map((feat) => (
+                  <li
+                    key={feat.id}
+                    className="flex gap-5 items-start bg-[#0d0d0d] border border-white/10 hover:border-amber-500/40 p-6 rounded-sm transition-colors duration-300 group"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="w-11 h-11 rounded-sm border border-amber-500/35 bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-amber-500 group-hover:text-black transition-colors duration-300"
                     >
-                      {t.secureTitle}
-                    </h3>
-                    <p className="text-gray-300 text-sm font-light leading-relaxed">
-                      {t.secureDesc}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-5 items-start bg-[#0d0d0d] border border-white/10 hover:border-amber-500/40 p-6 rounded-sm transition-colors duration-300 group">
-                  <div className="w-11 h-11 rounded-sm border border-amber-500/35 bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-amber-500 group-hover:text-black transition-colors duration-300">
-                    <Zap size={22} />
-                  </div>
-                  <div>
-                    <h3
-                      className={`text-white text-sm uppercase font-bold mb-1.5 ${
-                        isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
-                      }`}
-                    >
-                      {t.speedTitle}
-                    </h3>
-                    <p className="text-gray-300 text-sm font-light leading-relaxed">
-                      {t.speedDesc}
-                    </p>
-                  </div>
-                </div>
-              </div>
+                      {feat.icon}
+                    </div>
+                    <div>
+                      <h3
+                        className={`text-white text-sm uppercase font-bold mb-1.5 ${
+                          isRtl ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
+                        }`}
+                      >
+                        {feat.title}
+                      </h3>
+                      <p className="text-gray-300 text-sm font-light leading-relaxed">
+                        {feat.desc}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
 
               {/* زر التواصل */}
               <div className="mt-10 flex items-center gap-4">
-                <span className="h-[1.5px] w-12 bg-amber-500/60" />
+                <span aria-hidden="true" className="h-[1.5px] w-12 bg-amber-500/60" />
                 <Link
                   to="/properties/ajman"
                   className={`group inline-flex items-center gap-2 text-amber-400 hover:text-white text-[10px] font-bold uppercase transition-colors cursor-pointer ${
@@ -150,6 +172,7 @@ const ServerSection = () => {
                   <span>{t.serverContact}</span>
                   <ArrowUpRight
                     size={15}
+                    aria-hidden="true"
                     className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </Link>

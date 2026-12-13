@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -13,7 +13,8 @@ import {
 } from 'lucide-react';
 import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
-import RegisterModal from './RegisterModal';
+
+const RegisterModal = lazy(() => import('./RegisterModal'));
 
 const Footer = () => {
   const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
@@ -50,22 +51,22 @@ const Footer = () => {
     {
       name: 'Facebook',
       href: 'https://www.facebook.com/profile.php?id=100048830977348',
-      icon: <Facebook size={17} />,
+      icon: <Facebook size={17} aria-hidden="true" />,
     },
     {
       name: 'Instagram',
       href: 'https://www.instagram.com/amir_salama_hassan?igsh=enNyNGR5a3llenU1',
-      icon: <Instagram size={17} />,
+      icon: <Instagram size={17} aria-hidden="true" />,
     },
     {
       name: 'Twitter',
       href: 'https://x.com/amirsalama85567?s=11',
-      icon: <Twitter size={17} />,
+      icon: <Twitter size={17} aria-hidden="true" />,
     },
     {
       name: 'LinkedIn',
       href: 'https://www.linkedin.com/in/amir-hassan-2b5084324/',
-      icon: <Linkedin size={17} />,
+      icon: <Linkedin size={17} aria-hidden="true" />,
     },
   ];
 
@@ -115,6 +116,7 @@ const Footer = () => {
               </span>
               <ArrowUpRight
                 size={15}
+                aria-hidden="true"
                 className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </div>
@@ -149,14 +151,17 @@ const Footer = () => {
           </div>
 
           {/* روابط التنقل */}
-          <div className={isRtl ? 'text-right' : 'text-left'}>
-            <h4
+          <nav
+            aria-label={isRtl ? 'روابط سريعة' : 'Discover Links'}
+            className={isRtl ? 'text-right' : 'text-left'}
+          >
+            <h3
               className={`text-[10px] uppercase text-amber-400 mb-6 font-bold ${
                 isRtl ? 'tracking-[0.14em]' : 'tracking-[0.32em]'
               }`}
             >
               {isRtl ? 'اكتشف' : 'Discover'}
-            </h4>
+            </h3>
             <ul className="space-y-3.5">
               {discoverLinks.map((item, i) => (
                 <li key={i}>
@@ -166,75 +171,84 @@ const Footer = () => {
                       isRtl ? 'hover:translate-x-[-4px]' : 'hover:translate-x-[4px]'
                     }`}
                   >
-                    <span className="h-[1px] w-0 bg-amber-400 group-hover:w-4 transition-all duration-300 shrink-0" />
+                    <span
+                      aria-hidden="true"
+                      className="h-[1px] w-0 bg-amber-400 group-hover:w-4 transition-all duration-300 shrink-0"
+                    />
                     <span className="text-sm font-light">{item.name}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* معلومات التواصل */}
           <div className={isRtl ? 'text-right' : 'text-left'}>
-            <h4
+            <h3
               className={`text-[10px] uppercase text-amber-400 mb-6 font-bold ${
                 isRtl ? 'tracking-[0.14em]' : 'tracking-[0.32em]'
               }`}
             >
               {isRtl ? 'اتصل بنا' : 'Contact'}
-            </h4>
-            <ul className="space-y-4">
-              <li className="flex items-center gap-3.5 text-gray-300 text-sm">
-                <MapPin size={16} className="text-amber-400 shrink-0" />
-                <span>
-                  {isRtl
-                    ? 'عجمان، الإمارات العربية المتحدة'
-                    : 'Ajman, United Arab Emirates'}
-                </span>
-              </li>
+            </h3>
+            <address className="not-italic">
+              <ul className="space-y-4">
+                <li className="flex items-center gap-3.5 text-gray-300 text-sm">
+                  <MapPin size={16} aria-hidden="true" className="text-amber-400 shrink-0" />
+                  <span>
+                    {isRtl
+                      ? 'عجمان، الإمارات العربية المتحدة'
+                      : 'Ajman, United Arab Emirates'}
+                  </span>
+                </li>
 
-              <li
-                className="flex items-center gap-3.5 text-gray-300 text-sm"
-                style={{ flexDirection: 'row' }}
-              >
-                <Phone size={16} className="text-amber-400 shrink-0" />
-                <a
-                  href="tel:+971503214077"
-                  dir="ltr"
-                  className="hover:text-amber-400 transition-colors tracking-wider"
+                <li
+                  className="flex items-center gap-3.5 text-gray-300 text-sm"
+                  style={{ flexDirection: 'row' }}
                 >
-                  +971 50 321 4077
-                </a>
-              </li>
+                  <Phone size={16} aria-hidden="true" className="text-amber-400 shrink-0" />
+                  <a
+                    href="tel:+971503214077"
+                    dir="ltr"
+                    className="hover:text-amber-400 transition-colors tracking-wider"
+                  >
+                    +971 50 321 4077
+                  </a>
+                </li>
 
-              <li className="flex items-center gap-3.5 text-gray-300 text-sm">
-                <Mail size={16} className="text-amber-400 shrink-0" />
-                <a
-                  href="mailto:amirsalama.dev@gmail.com"
-                  className="hover:text-amber-400 transition-colors"
-                >
-                  info@edara.com
-                </a>
-              </li>
-            </ul>
+                <li className="flex items-center gap-3.5 text-gray-300 text-sm">
+                  <Mail size={16} aria-hidden="true" className="text-amber-400 shrink-0" />
+                  <a
+                    href="mailto:amirsalama.dev@gmail.com"
+                    className="hover:text-amber-400 transition-colors"
+                  >
+                    info@edara.com
+                  </a>
+                </li>
+              </ul>
+            </address>
           </div>
 
           {/* النشرة الإخبارية */}
           <div className={isRtl ? 'text-right' : 'text-left'}>
-            <h4
+            <h3
               className={`text-[10px] uppercase text-amber-400 mb-6 font-bold ${
                 isRtl ? 'tracking-[0.14em]' : 'tracking-[0.32em]'
               }`}
             >
               {isRtl ? 'النشرة الإخبارية' : 'Newsletter'}
-            </h4>
+            </h3>
 
-            <form onSubmit={handleSubscribe} className="relative border-b border-white/20 focus-within:border-amber-400 pb-2.5 transition-colors">
+            <form
+              onSubmit={handleSubscribe}
+              className="relative border-b border-white/20 focus-within:border-amber-400 pb-2.5 transition-colors"
+            >
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                aria-label={isRtl ? 'البريد الإلكتروني' : 'Your Email'}
                 placeholder={isRtl ? 'البريد الإلكتروني' : 'Your Email'}
                 className="bg-transparent w-full text-sm focus:outline-none text-white placeholder:text-gray-400 pe-8"
               />
@@ -245,12 +259,12 @@ const Footer = () => {
                   isRtl ? 'left-0' : 'right-0'
                 } top-0 text-amber-400 hover:text-white transition-colors cursor-pointer`}
               >
-                <ArrowUpRight size={18} />
+                <ArrowUpRight size={18} aria-hidden="true" />
               </button>
             </form>
 
             {subscribed && (
-              <p className="text-amber-400 text-xs mt-3">
+              <p role="status" className="text-amber-400 text-xs mt-3">
                 {isRtl
                   ? 'تم تسجيل بريدك الإلكتروني بنجاح.'
                   : 'Thank you for subscribing.'}
@@ -283,14 +297,18 @@ const Footer = () => {
         </div>
 
         {/* العلامة الخلفية */}
-        <div className="mt-14 overflow-hidden pointer-events-none select-none">
+        <div aria-hidden="true" className="mt-14 overflow-hidden pointer-events-none select-none">
           <span className="block text-[12vw] lg:text-[10vw] font-serif leading-none text-white/[0.03] text-center whitespace-nowrap uppercase">
             {isRtl ? t.company : 'EDARA PROPERTIES'}
           </span>
         </div>
       </div>
 
-      <RegisterModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      {isModalOpen && (
+        <Suspense fallback={null}>
+          <RegisterModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+        </Suspense>
+      )}
     </footer>
   );
 };
