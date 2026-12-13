@@ -48,7 +48,7 @@ const VisionSection = () => {
             <div className="relative h-[460px] md:h-[620px] overflow-hidden rounded-sm border border-white/10 bg-neutral-950 shadow-2xl">
               <motion.img
                 style={{ y }}
-                src="/imgse/edara8.avif"
+                src="/imgse/edara8.webp"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover scale-110 will-change-transform"

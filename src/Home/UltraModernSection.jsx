@@ -81,7 +81,7 @@ const UltraModernSection = () => {
                 className="w-full h-full"
               >
                 <img
-                  src="/imgse/edara18.avif"
+                  src="/imgse/edara18.webp"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
@@ -102,7 +102,7 @@ const UltraModernSection = () => {
               } w-56 h-72 rounded-sm overflow-hidden z-20 border-4 border-[#050505] ring-1 ring-amber-500/35 shadow-2xl bg-neutral-900`}
             >
               <img
-                src="/imgse/edara19.avif"
+                src="/imgse/edara19.webp"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover"
