@@ -4,17 +4,15 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import en from '../i18n/en.json';
 import ar from '../i18n/ar.json';
 
-
 const sliderData = [
-  { id: 1, avif: '/imgse/edara1.avif', webp: '/imgse/edara1.webp', fallback: '/imgse/edara1.jpg', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
-  { id: 2, avif: '/imgse/edara2.avif', webp: '/imgse/edara2.webp', fallback: '/imgse/edara2.jpg', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
-  { id: 3, avif: '/imgse/edara3.avif', webp: '/imgse/edara3.webp', fallback: '/imgse/edara3.jpg', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
-  { id: 4, avif: '/imgse/edara4.avif', webp: '/imgse/edara4.webp', fallback: '/imgse/edara4.jpg', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
-  { id: 5, avif: '/imgse/edara5.avif', webp: '/imgse/edara5.webp', fallback: '/imgse/edara5.jpg', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
-  { id: 6, avif: '/imgse/edara6.avif', webp: '/imgse/edara6.webp', fallback: '/imgse/edara6.jpg', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
-  { id: 7, avif: '/imgse/edara7.avif', webp: '/imgse/edara7.webp', fallback: '/imgse/edara7.jpg', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
+  { id: 1, image: '/imgse/edara1.avif', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
+  { id: 2, image: '/imgse/edara2.avif', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
+  { id: 3, image: '/imgse/edara3.avif', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
+  { id: 4, image: '/imgse/edara4.avif', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
+  { id: 5, image: '/imgse/edara5.avif', typeKey: 'standaloneVillas', projectKey: 'mividaGardens', titleKey: 'vistaSprings' },
+  { id: 6, image: '/imgse/edara6.avif', typeKey: 'townhouses', projectKey: 'soulLuxury', titleKey: 'theCliff' },
+  { id: 7, image: '/imgse/edara7.avif', typeKey: 'apartments', projectKey: 'marassiRedSea', titleKey: 'marinaViews' },
 ];
-
 
 function ImageSlider() {
   const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
