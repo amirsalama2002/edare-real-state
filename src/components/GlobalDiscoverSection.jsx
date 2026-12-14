@@ -9,7 +9,7 @@ const communities = [
     id: 1,
     nameKey: 'AlZorah',
     locationKey: 'AjmanCity',
-    image: '/imgse/edara2.avif',
+    image: '/imgse/edara2.webp',
     size: 'large',
     videoId: 'M-j_LvEK2ZA',
   },
