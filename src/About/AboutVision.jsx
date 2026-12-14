@@ -70,7 +70,7 @@ const AboutVision = ({ t, isRtl }) => {
                 {isRtl ? 'رئيس مجلس الإدارة' : 'Chairman & Founder'}
               </p>
               <h3 className="text-xl md:text-2xl font-serif tracking-tight leading-snug text-white">
-                {isRtl ? 'سعادة / راشد' : 'H.E. Rashid'}
+                {isRtl ? 'سعادة / راشد النعيمي ' : 'H.E. Rashid Nuaimi'}
               </h3>
             </motion.div>
           </div>

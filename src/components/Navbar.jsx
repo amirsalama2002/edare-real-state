@@ -16,7 +16,7 @@ const Navbar = () => {
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
-  const phoneNumber = "971503214077";
+  const phoneNumber = "971555889192";
 
   useEffect(() => {
     localStorage.setItem('appLang', lang);

@@ -16,11 +16,15 @@ import ar from '../i18n/ar.json';
 
 const RegisterModal = lazy(() => import('./RegisterModal'));
 
+const WEB3FORMS_ACCESS_KEY = '427a63d8-28bd-422e-a814-7323aa64496a';
+const CONTACT_EMAIL = 'info@edara.com';
+
 const Footer = () => {
   const [lang, setLang] = useState(() => localStorage.getItem('appLang') || 'en');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState(null); // { type: 'success' | 'error', text: string }
 
   useEffect(() => {
     const updateLang = () => {
@@ -40,11 +44,53 @@ const Footer = () => {
   const t = lang === 'en' ? en : ar;
   const isRtl = lang === 'ar';
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || submitting) return;
+
+    setSubmitting(true);
+    setStatusMessage(null);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Newsletter Subscriber - ${t.company}`,
+          from_name: t.company,
+          email: trimmedEmail,
+          message: `Newsletter subscription request from: ${trimmedEmail}`,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setStatusMessage({
+          type: 'success',
+          text: isRtl
+            ? 'تم تسجيل بريدك الإلكتروني بنجاح في النشرة الإخبارية.'
+            : 'Thank you for subscribing to our newsletter.',
+        });
+        setEmail('');
+      } else {
+        throw new Error(data.message || 'Subscription failed');
+      }
+    } catch {
+      setStatusMessage({
+        type: 'error',
+        text: isRtl
+          ? 'تعذر إرسال البريد الإلكتروني حالياً، يرجى المحاولة مرة أخرى.'
+          : 'Unable to subscribe right now. Please try again.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const socialLinks = [
@@ -208,21 +254,23 @@ const Footer = () => {
                 >
                   <Phone size={16} aria-hidden="true" className="text-amber-400 shrink-0" />
                   <a
-                    href="tel:+971503214077"
+                    href="tel:+97555888192"
                     dir="ltr"
                     className="hover:text-amber-400 transition-colors tracking-wider"
                   >
-                    +971 50 321 4077
+                    +971 55 588 9192
                   </a>
                 </li>
 
                 <li className="flex items-center gap-3.5 text-gray-300 text-sm">
                   <Mail size={16} aria-hidden="true" className="text-amber-400 shrink-0" />
                   <a
-                    href="mailto:amirsalama.dev@gmail.com"
+                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                      isRtl ? 'استفسار عقاري - إدارا' : 'Real Estate Inquiry - EDARA'
+                    )}`}
                     className="hover:text-amber-400 transition-colors"
                   >
-                    info@edara.com
+                    {CONTACT_EMAIL}
                   </a>
                 </li>
               </ul>
@@ -246,28 +294,36 @@ const Footer = () => {
               <input
                 type="email"
                 required
+                disabled={submitting}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (statusMessage) setStatusMessage(null);
+                }}
                 aria-label={isRtl ? 'البريد الإلكتروني' : 'Your Email'}
                 placeholder={isRtl ? 'البريد الإلكتروني' : 'Your Email'}
-                className="bg-transparent w-full text-sm focus:outline-none text-white placeholder:text-gray-400 pe-8"
+                className="bg-transparent w-full text-sm focus:outline-none text-white placeholder:text-gray-400 pe-8 disabled:opacity-60"
               />
               <button
                 type="submit"
+                disabled={submitting}
                 aria-label={isRtl ? 'اشتراك في النشرة الإخبارية' : 'Subscribe to newsletter'}
                 className={`absolute ${
                   isRtl ? 'left-0' : 'right-0'
-                } top-0 text-amber-400 hover:text-white transition-colors cursor-pointer`}
+                } top-0 text-amber-400 hover:text-white transition-colors cursor-pointer disabled:opacity-50`}
               >
                 <ArrowUpRight size={18} aria-hidden="true" />
               </button>
             </form>
 
-            {subscribed && (
-              <p role="status" className="text-amber-400 text-xs mt-3">
-                {isRtl
-                  ? 'تم تسجيل بريدك الإلكتروني بنجاح.'
-                  : 'Thank you for subscribing.'}
+            {statusMessage && (
+              <p
+                role="status"
+                className={`text-xs mt-3 ${
+                  statusMessage.type === 'success' ? 'text-amber-400' : 'text-red-400'
+                }`}
+              >
+                {statusMessage.text}
               </p>
             )}
           </div>
