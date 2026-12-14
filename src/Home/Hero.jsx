@@ -28,9 +28,9 @@ const Hero = () => {
   const isRtl = lang === "ar";
 
   const contactInfo = {
-    phone: "971503214077",
-    email: "hamirsalama@gmail.com",
-    whatsapp: "971503214077",
+    phone: "971555889192",
+    email: "info@edara.com",
+    whatsapp: "971555889192",
     brochureUrl:
       "https://www.canva.com/design/DAHDPab7z54/pYlLaPiz83tdI7Nd0asQFQ/view?utm_content=DAHDPab7z54&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hc090355155#9"
   };
